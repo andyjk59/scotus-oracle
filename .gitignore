@@ -1,0 +1,22 @@
+# Virtual environment. uv recreates it from pyproject.toml + uv.lock.
+.venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local secrets. Commit .env.example instead, never .env.
+.env
+
+# Raw downloads (SCDB zips, CAP and CourtListener opinion JSON); only data/scotus.duckdb is committed
+data/raw/
+*.duckdb.wal
+
+# macOS
+.DS_Store
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Course handout
+Final Project_ Capstone Agent.pdf

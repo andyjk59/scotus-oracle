@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCOTUS Oracle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f3ee; --panel: #ffffff; --ink: #1d1b18; --muted: #6b655c; --line: #e2dcd2;
+  --accent: #23395b; --accent-ink: #ffffff; --gold: #a07a2c;
+  --pet: #1f7a6d; --pet-bg: #e3f2ef; --res: #a85d1c; --res-bg: #f8ebdf;
+  --warn: #9b2c2c; --warn-bg: #fbeaea; --ok: #2f6b2f;
+  --serif: "Source Serif 4", Georgia, serif; --sans: Inter, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171b; --panel: #1e2126; --ink: #ece8e1; --muted: #a39d93; --line: #33373e;
+    --accent: #8fb0e0; --accent-ink: #10141a; --gold: #d4ad5f;
+    --pet: #5cc2b1; --pet-bg: #183330; --res: #e3a063; --res-bg: #382717;
+    --warn: #f08a8a; --warn-bg: #3a1e1e; --ok: #8fd18f;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+header { padding: 28px 16px 8px; max-width: 1180px; margin: 0 auto; }
+h1 { font: 700 34px/1.1 var(--serif); margin: 0; letter-spacing: -0.01em; }
+h1 span { color: var(--gold); }
+.tag { color: var(--muted); margin: 6px 0 0; max-width: 760px; }
+main { max-width: 1180px; margin: 0 auto; padding: 8px 16px 64px; display: grid; gap: 18px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+h2 { font: 600 19px/1.3 var(--serif); margin: 0 0 10px; }
+h3 { font: 600 16px/1.3 var(--serif); margin: 0 0 6px; }
+.tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.tabs button { border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 8px 14px;
+  border-radius: 999px; font: 500 14px var(--sans); cursor: pointer; }
+.tabs button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+textarea, input[type=text], input[type=number], select { width: 100%; font: 15px var(--sans); color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+textarea { min-height: 96px; resize: vertical; }
+label.field { display: block; font-weight: 600; font-size: 13px; color: var(--muted); margin: 14px 0 6px;
+  text-transform: uppercase; letter-spacing: 0.04em; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { border: 1px dashed var(--line); background: transparent; color: var(--muted); border-radius: 999px;
+  padding: 4px 10px; font: 13px var(--sans); cursor: pointer; }
+.chip:hover { color: var(--ink); border-color: var(--muted); }
+.row { display: grid; grid-template-columns: 1fr 140px; gap: 10px; }
+.go { margin-top: 16px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px;
+  padding: 12px 22px; font: 600 15px var(--sans); cursor: pointer; }
+.go:disabled { opacity: .5; cursor: wait; }
+.results-list { max-height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 6px; }
+.results-list div { padding: 8px 12px; cursor: pointer; border-bottom: 1px solid var(--line); }
+.results-list div:hover { background: var(--bg); }
+.picked { margin-top: 8px; font-weight: 600; }
+.custom { display: none; margin-top: 10px; }
+.custom.on { display: block; }
+.jgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 4px 12px;
+  max-height: 240px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.check { display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: var(--muted); margin-top: 12px; }
+.check b { color: var(--ink); font-weight: 600; }
+.jgrid label { font-size: 13px; display: flex; gap: 6px; align-items: baseline; }
+.jgrid small { color: var(--muted); }
+.status { color: var(--muted); font-style: italic; min-height: 1.4em; }
+.hidden { display: none !important; }
+.qp { margin: 6px 0 0; padding-left: 20px; }
+.args { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.side-pet { border-left: 4px solid var(--pet); padding-left: 10px; }
+.side-res { border-left: 4px solid var(--res); padding-left: 10px; }
+.kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.bench { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.seat { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--panel); position: relative; }
+.seat.pet { background: var(--pet-bg); border-color: var(--pet); }
+.seat.res { background: var(--res-bg); border-color: var(--res); }
+.seat .nm { font: 600 16px var(--serif); }
+.seat .meta { font-size: 12px; color: var(--muted); }
+.seat .vote { font-weight: 700; margin-top: 6px; }
+.seat.pet .vote { color: var(--pet); } .seat.res .vote { color: var(--res); }
+.seat details { margin-top: 6px; font-size: 13.5px; }
+.seat summary { cursor: pointer; color: var(--muted); }
+.seat ul { margin: 4px 0; padding-left: 18px; }
+.conf { height: 4px; background: var(--line); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.conf i { display: block; height: 100%; background: currentColor; }
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px;
+  background: var(--warn-bg); color: var(--warn); margin-top: 6px; }
+.badge.ok { background: transparent; color: var(--ok); border: 1px solid var(--ok); }
+.badge.miss { background: var(--warn-bg); color: var(--warn); }
+.thinking { color: var(--muted); font-style: italic; margin-top: 6px; }
+.thinking::after { content: "…"; animation: dots 1.2s steps(3) infinite; }
+@keyframes dots { 0% { content: "."; } 33% { content: ".."; } 66% { content: "..."; } }
+.used { font-weight: 600; }
+.tally { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.split { font: 700 44px/1 var(--serif); }
+.bar { flex: 1; min-width: 200px; height: 14px; display: flex; border-radius: 7px; overflow: hidden; background: var(--line); }
+.bar .p { background: var(--pet); } .bar .r { background: var(--res); }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); }
+.legend b.p { color: var(--pet); } .legend b.r { color: var(--res); }
+.opinions { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.opinion { font: 16px/1.65 var(--serif); }
+.opinion p { margin: 0 0 .8em; }
+.cites { font: 12.5px var(--sans); color: var(--muted); margin-top: 8px; }
+.log { font-size: 13px; color: var(--muted); }
+.log div { padding: 2px 0; }
+.err { color: var(--warn); background: var(--warn-bg); padding: 10px 12px; border-radius: 8px; }
+@media (max-width: 760px) {
+  .args, .opinions { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; }
+  h1 { font-size: 28px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>SCOTUS <span>Oracle</span></h1>
+  <p class="tag">Put a law, or a real case, before any Supreme Court since 1946. Nine justice agents, each built
+    from that justice's actual votes and opinions as of that date, deliberate in parallel. None may cite a
+    case that hadn't been decided yet.</p>
+</header>
+<main>
+  <section class="panel" id="controls">
+    <div class="tabs">
+      <button id="tab-law" class="on" onclick="setMode('legislation')">Test a law</button>
+      <button id="tab-case" onclick="setMode('case')">Re-hear a real case</button>
+    </div>
+
+    <div id="law-box">
+      <label class="field" for="law">The law or policy</label>
+      <textarea id="law" placeholder="e.g. A state law bars anyone under 16 from opening a social media account without parental consent."></textarea>
+      <div class="chips" id="samples"></div>
+    </div>
+
+    <div id="case-box" class="hidden">
+      <label class="field" for="case-q">Find a case (1946 to today)</label>
+      <input type="text" id="case-q" placeholder="e.g. Miranda, Obergefell, Bruen" autocomplete="off">
+      <div class="results-list hidden" id="case-results"></div>
+      <div class="picked" id="case-picked"></div>
+      <label class="check"><input type="checkbox" id="disguise"> <span><b>Disguise the case.</b> Fictional
+        parties, places and dates, so the justices have to reason it out instead of recognizing the case and
+        remembering how it came out.</span></label>
+    </div>
+
+    <label class="field" for="bench">The bench</label>
+    <select id="bench"></select>
+    <div class="custom" id="custom">
+      <div class="row">
+        <div class="jgrid" id="jgrid"></div>
+        <div>
+          <label class="field" for="year" style="margin-top:0">Year</label>
+          <input type="number" id="year" min="1946" max="2100" value="2026">
+          <p class="log">Pick up to 9. Precedent is limited to cases decided by the end of this year.</p>
+        </div>
+      </div>
+    </div>
+    <button class="go" id="go" onclick="run()">Deliberate</button>
+    <p class="status" id="status"></p>
+  </section>
+
+  <section class="panel hidden" id="framed-panel"></section>
+  <section class="panel hidden" id="bench-panel">
+    <h2 id="bench-title">The bench</h2>
+    <div class="legend" id="legend"></div>
+    <div class="bench" id="seats" style="margin-top:10px"></div>
+  </section>
+  <section class="panel hidden" id="tally-panel"></section>
+  <section class="panel hidden" id="actual-panel"></section>
+  <section class="opinions hidden" id="opinions"></section>
+  <section class="panel hidden" id="log-panel"><h3>Guardrail log</h3><div class="log" id="log"></div></section>
+</main>
+
+<script>
+const SAMPLES = {
+  "Handgun licensing": "A state law requires anyone who wants to carry a handgun in public to get a license, issued only to applicants who show \"proper cause\": a special need for self-protection beyond that of the general public.",
+  "School prayer": "A state requires every public school class to begin the day by reciting a short, nondenominational prayer written by the state Board of Regents. Students may stay silent.",
+  "15-week abortion ban": "A state law bans abortions after 15 weeks of pregnancy, except in medical emergencies or for severe fetal abnormality.",
+  "Separate schools": "A state law requires white and Black children to attend separate public schools, with buildings and teachers the state certifies as equal.",
+  "Flag burning": "A federal law makes it a crime to knowingly burn or deface an American flag.",
+  "Corporate election ads": "A federal law bars corporations and unions from paying for ads, out of their general funds, that call for the election or defeat of a federal candidate within 60 days of an election.",
+  "Teen social media": "A state law requires social media platforms to verify users' ages and bars anyone under 16 from opening an account without a parent's consent."
+};
+let mode = "legislation", disguised = false, pickedCase = null, benches = [], justices = [], labels = {};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function md(s) {
+  return esc(s).split(/\n{2,}/).map(p => {
+    p = p.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/\n/g, " ");
+    return /^#{1,3} /.test(p) ? `<h3>${p.replace(/^#+ /, "")}</h3>` : `<p>${p}</p>`;
+  }).join("");
+}
+const pct = x => Math.round(x * 100) + "%";
+
+for (const [name, text] of Object.entries(SAMPLES)) {
+  const b = document.createElement("button"); b.className = "chip"; b.textContent = name;
+  b.onclick = () => { $("law").value = text; }; $("samples").appendChild(b);
+}
+
+async function init() {
+  [benches, justices] = await Promise.all([fetch("/api/benches").then(r => r.json()), fetch("/api/justices").then(r => r.json())]);
+  fillBenches();
+  $("jgrid").innerHTML = justices.map(j => `<label><input type="checkbox" value="${j.justice_id}"> ${esc(j.name)} <small>${j.first_term}-${j.last_term}</small></label>`).join("");
+  $("bench").onchange = () => $("custom").classList.toggle("on", $("bench").value === "custom");
+}
+function fillBenches() {
+  const byChief = {};
+  for (const b of benches.slice().reverse()) (byChief[b.chief] ||= []).push(b);
+  let html = mode === "case" ? `<option value="actual">The Court that actually decided it</option>` : "";
+  for (const [chief, list] of Object.entries(byChief)) {
+    html += `<optgroup label="${esc(chief)} Court">` + list.map(b =>
+      `<option value="${b.natural_court}">${esc(b.label)}: ${esc(b.members.join(", "))}</option>`).join("") + "</optgroup>";
+  }
+  html += `<option value="custom">Custom bench (any justices since 1946)...</option>`;
+  $("bench").innerHTML = html;
+  $("custom").classList.remove("on");
+}
+function setMode(m) {
+  mode = m;
+  $("tab-law").classList.toggle("on", m === "legislation"); $("tab-case").classList.toggle("on", m === "case");
+  $("law-box").classList.toggle("hidden", m !== "legislation"); $("case-box").classList.toggle("hidden", m !== "case");
+  fillBenches();
+}
+let searchTimer;
+$("case-q").oninput = () => {
+  clearTimeout(searchTimer);
+  const q = $("case-q").value.trim();
+  if (q.length < 2) { $("case-results").classList.add("hidden"); return; }
+  searchTimer = setTimeout(async () => {
+    const rows = await fetch("/api/cases?q=" + encodeURIComponent(q)).then(r => r.json());
+    $("case-results").innerHTML = rows.map(c => `<div data-id="${c.case_id}">${esc(c.case_name)} <small>(${c.date_decision.slice(0,4)}${c.us_cite ? ", " + esc(c.us_cite) : ""})</small></div>`).join("") || "<div>No matches</div>";
+    $("case-results").classList.remove("hidden");
+    $("case-results").querySelectorAll("[data-id]").forEach(el => el.onclick = () => {
+      pickedCase = rows.find(c => c.case_id === el.dataset.id);
+      $("case-picked").textContent = `Selected: ${pickedCase.case_name} (${pickedCase.date_decision.slice(0,4)})`;
+      $("case-results").classList.add("hidden");
+    });
+  }, 250);
+};
+
+function benchSpec() {
+  const v = $("bench").value;
+  if (v === "actual") return null;
+  if (v === "custom") {
+    const ids = [...$("jgrid").querySelectorAll("input:checked")].map(i => +i.value);
+    return { justices: ids, year: +$("year").value };
+  }
+  return { natural_court: v };
+}
+
+function reset() {
+  for (const id of ["framed-panel", "bench-panel", "tally-panel", "actual-panel", "opinions", "log-panel"]) $(id).classList.add("hidden");
+  $("seats").innerHTML = ""; $("opinions").innerHTML = ""; $("log").innerHTML = "";
+}
+
+async function run() {
+  const body = { mode, bench: benchSpec() };
+  if (mode === "legislation") { body.text = $("law").value.trim(); if (!body.text) return status("Enter a law first."); }
+  else { if (!pickedCase) return status("Pick a case first."); body.case_id = pickedCase.case_id; body.disguise = $("disguise").checked; }
+  disguised = !!body.disguise;
+  if (body.bench && body.bench.justices && !body.bench.justices.length) return status("Pick at least one justice.");
+  reset(); $("go").disabled = true; status("Convening the Court");
+  try {
+    const resp = await fetch("/api/deliberate", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body) });
+    if (!resp.ok) { const e = await resp.json().catch(() => ({})); throw new Error(e.detail ? JSON.stringify(e.detail) : resp.statusText); }
+    const reader = resp.body.getReader(), dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i; while ((i = buf.indexOf("\n\n")) >= 0) {
+        const line = buf.slice(0, i); buf = buf.slice(i + 2);
+        if (line.startsWith("data: ")) handle(JSON.parse(line.slice(6)));
+      }
+    }
+  } catch (e) { status(""); showError(e.message); }
+  $("go").disabled = false;
+}
+function status(t) { $("status").textContent = t; }
+function showError(t) { $("framed-panel").classList.remove("hidden"); $("framed-panel").innerHTML = `<div class="err">${esc(t)}</div>`; }
+function logLine(t) { $("log-panel").classList.remove("hidden"); $("log").insertAdjacentHTML("beforeend", `<div>${t}</div>`); }
+
+function handle(ev) {
+  switch (ev.type) {
+    case "bench": {
+      $("bench-panel").classList.remove("hidden");
+      $("bench-title").textContent = `${ev.label}, as of ${new Date(ev.as_of + "T12:00").toLocaleDateString(undefined, {year: "numeric", month: "long", day: "numeric"})}`;
+      const seats = ev.justices.slice().sort((a, b) => b.pct_liberal - a.pct_liberal);
+      $("seats").innerHTML = seats.map(j => `<div class="seat" id="seat-${j.justice_id}"><div class="nm">${esc(j.name)}</div>
+        <div class="meta">${pct(j.pct_liberal)} of votes coded liberal around this term</div><div class="thinking">Waiting for the case</div></div>`).join("");
+      break;
+    }
+    case "framing": status("A staff attorney is framing the case"); break;
+    case "rejected": status(""); showError("Not a legal question: " + ev.reason); break;
+    case "framed": {
+      labels = mode === "legislation"
+        ? { petitioner: `Strike down (${ev.petitioner})`, respondent: `Uphold (${ev.respondent})` }
+        : { petitioner: `For ${ev.petitioner}`, respondent: `For ${ev.respondent}` };
+      $("legend").innerHTML = `<span><b class="p">■</b> ${esc(labels.petitioner)}</span><span><b class="r">■</b> ${esc(labels.respondent)}</span>`;
+      $("framed-panel").classList.remove("hidden");
+      $("framed-panel").innerHTML = `<div class="kicker">Bench memo${disguised ? " · disguised: the justices see only this" : ""} · ${esc(ev.issue_area)}</div><h2>${esc(ev.case_name)}</h2>
+        <p>${esc(ev.facts)}</p>${ev.decision_below ? `<p><b>Decision below:</b> ${esc(ev.decision_below)}</p>` : ""}<div class="kicker">Questions presented</div>
+        <ol class="qp">${ev.questions.map(q => `<li>${esc(q.question)} <small>(${esc(q.provision)})</small></li>`).join("")}</ol>
+        <div class="args"><div class="side-pet"><div class="kicker">Petitioner · ${esc(ev.petitioner)}</div>${esc(ev.petitioner_argument)}</div>
+        <div class="side-res"><div class="kicker">Respondent · ${esc(ev.respondent)}</div>${esc(ev.respondent_argument)}</div></div>`;
+      status("The justices are reading their own opinions and deliberating");
+      document.querySelectorAll(".seat .thinking").forEach(el => el.textContent = "Deliberating");
+      break;
+    }
+    case "vote": {
+      const el = $("seat-" + ev.justice_id); if (!el) break;
+      const side = ev.side === "petitioner" ? "pet" : "res";
+      el.className = "seat " + side;
+      const passages = ev.passages.map(p => `<li class="${p.used ? "used" : ""}">${p.id}: ${esc(p.case_name)} (${p.year}, ${esc(p.opinion_type)})${p.used ? " ✓" : ""}</li>`).join("");
+      el.innerHTML = `<div class="nm">${esc(ev.name)}</div><div class="meta">${pct(ev.pct_liberal)} liberal, terms ${ev.terms[0]}-${ev.terms[1]}</div>
+        <div class="vote">${esc(labels[ev.side])}</div>
+        <div class="conf" style="color:var(--${side === "pet" ? "pet" : "res"})"><i style="width:${pct(ev.confidence)}"></i></div>
+        <div class="meta">Confidence ${pct(ev.confidence)}</div>
+        <span class="slot-badge"></span>
+        <details open><summary>Reasoning</summary>${esc(ev.reasoning)}</details>
+        ${ev.cited_cases.length ? `<details><summary>Cites (${ev.cited_cases.length})</summary><ul>${ev.cited_cases.map(c => `<li>${esc(c)}</li>`).join("")}</ul></details>` : ""}
+        <details><summary>Own opinions retrieved (${ev.passages.length})</summary>${passages ? `<ul>${passages}</ul>` : "<p>None on file before this date.</p>"}</details>`;
+      if (el.dataset.guard) el.querySelector(".slot-badge").innerHTML = `<span class="badge">Guardrail: re-voted</span>`;
+      break;
+    }
+    case "guardrail": {
+      const who = esc(ev.who);
+      logLine(`${ev.retry ? "↻ Sent back to" : "✂ Citations removed from"} <b>${who}</b>: ${ev.citations.map(esc).join("; ")}`);
+      for (const s of document.querySelectorAll(".seat")) if (s.querySelector(".nm")?.textContent === ev.who) s.dataset.guard = "1";
+      break;
+    }
+    case "tally": {
+      $("tally-panel").classList.remove("hidden");
+      const total = ev.petitioner + ev.respondent;
+      const win = ev.winner ? labels[ev.winner] : "No majority";
+      $("tally-panel").innerHTML = `<div class="kicker">Judgment</div><div class="tally">
+        <div class="split">${Math.max(ev.petitioner, ev.respondent)}–${Math.min(ev.petitioner, ev.respondent)}</div>
+        <div><h2 style="margin:0">${esc(win)}</h2><div class="meta">${ev.majority_author ? `Opinion of the Court: ${esc(ev.majority_author)}` : esc(ev.note || "")}${ev.dissent_author ? ` · Dissent: ${esc(ev.dissent_author)}` : ""}</div></div>
+        <div class="bar"><div class="p" style="width:${100 * ev.petitioner / total}%"></div><div class="r" style="width:${100 * ev.respondent / total}%"></div></div></div>`;
+      status(ev.winner ? "Writing the opinions" : "");
+      break;
+    }
+    case "opinion_writing": break;
+    case "opinion": {
+      $("opinions").classList.remove("hidden");
+      const card = `<article class="panel"><div class="kicker">${ev.kind === "majority" ? "Opinion of the Court" : "Dissent"}</div>
+        <h2>${esc(ev.author)}${ev.joined_by.length ? ` <small style="font-weight:400;color:var(--muted)">joined by ${esc(ev.joined_by.join(", "))}</small>` : ""}</h2>
+        <div class="opinion">${md(ev.text)}</div>${ev.cited_cases.length ? `<div class="cites">Cites: ${ev.cited_cases.map(esc).join("; ")}</div>` : ""}</article>`;
+      $("opinions").insertAdjacentHTML(ev.kind === "majority" ? "afterbegin" : "beforeend", card);
+      break;
+    }
+    case "actual": {
+      $("actual-panel").classList.remove("hidden");
+      let right = 0, n = 0;
+      for (const s of document.querySelectorAll(".seat")) {
+        const name = s.querySelector(".nm")?.textContent || "";
+        const last = Object.keys(ev.votes).find(l => name.includes(l));
+        if (!last) continue;
+        const predicted = s.classList.contains("pet") ? "petitioner" : s.classList.contains("res") ? "respondent" : null;
+        if (!predicted) continue;
+        n++; const ok = predicted === ev.votes[last]; right += ok;
+        s.querySelector(".slot-badge").insertAdjacentHTML("beforeend", ok ? ` <span class="badge ok">Matches real vote</span>` : ` <span class="badge miss">Really voted ${esc(labels[ev.votes[last]])}</span>`);
+      }
+      $("actual-panel").innerHTML = `<div class="kicker">What really happened</div><h2>${esc(ev.case_name)}${ev.us_cite ? ", " + esc(ev.us_cite) : ""}</h2>
+        <p>The Court ruled <b>${disguised && ev.winner ? "for the " + esc(ev.winner) : esc(labels[ev.winner] || "unclear")}</b>${disguised && ev.winner ? ` (${esc(labels[ev.winner].replace(/^For /, ""))} in the disguised memo)` : ""}, ${esc(ev.split)}. The agents matched <b>${right} of ${n}</b> justices' real votes.</p>`;
+      break;
+    }
+    case "notice": logLine(esc(ev.text)); break;
+    case "error": status(""); showError(ev.text); break;
+    case "done": status(""); break;
+  }
+}
+init();
+</script>
+</body>
+</html>

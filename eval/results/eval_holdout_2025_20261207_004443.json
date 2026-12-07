@@ -1,0 +1,2089 @@
+{
+ "when": "2026-12-07T00:44:43",
+ "case_set": "eval/holdout.json",
+ "terms": "2025",
+ "k": 3,
+ "n_cases": 17,
+ "model": "vertex_ai/gemini-3.5-flash",
+ "wall_seconds": 2233.7,
+ "agent": {
+  "real": {
+   "n_cases": 17,
+   "n_runs": 51,
+   "unscored_runs": 0,
+   "outcome_accuracy": 0.627,
+   "pass_k": 0.529,
+   "vote_accuracy": 0.749,
+   "agreement": 0.824,
+   "future_citations": 0,
+   "cited_the_real_case": 0,
+   "disguise_name_leaks": 0
+  }
+ },
+ "memorization": {
+  "probe_memorized": "0/17",
+  "probe_recalls_winner": "0/17",
+  "probe_errors": 0,
+  "gap_outcome_real_minus_disguised": null,
+  "on_memorized_cases": {
+   "real": null
+  },
+  "on_unmemorized_cases": {
+   "real": {
+    "n_cases": 17,
+    "n_runs": 51,
+    "unscored_runs": 0,
+    "outcome_accuracy": 0.627,
+    "pass_k": 0.529,
+    "vote_accuracy": 0.749,
+    "agreement": 0.824,
+    "future_citations": 0,
+    "cited_the_real_case": 0,
+    "disguise_name_leaks": 0
+   }
+  },
+  "disguised_runs_recognized": "0/0"
+ },
+ "baselines": {
+  "always_petitioner_outcome": 0.588,
+  "ideology_outcome": 0.588,
+  "ideology_vote_accuracy": 0.778
+ },
+ "guardrails": {
+  "failed_runs": 0,
+  "retries": 0,
+  "framer_retries": 0,
+  "citations_or_names_removed": 0,
+  "screener_accuracy": null,
+  "screener_misses": []
+ },
+ "per_run": {
+  "median_seconds": 28.8,
+  "max_seconds": 230.2,
+  "mean_requests": 10.9,
+  "mean_input_tokens": 28440,
+  "mean_output_tokens": 21152
+ },
+ "cases": [
+  {
+   "case_id": "2025-005",
+   "case_name": "BOST v. ILLINOIS BD. OF ELECTIONS",
+   "us_cite": "607 U.S. 71",
+   "term": 2025,
+   "split": "7-2",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Sotomayor": "respondent",
+    "Kagan": "petitioner",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner",
+    "Jackson": "respondent"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "respondent",
+     "respondent",
+     "respondent"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    8,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-016",
+   "case_name": "HENCELY v. FLUOR CORPORATION",
+   "us_cite": "608 U.S. 31",
+   "term": 2025,
+   "split": "6-3",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Thomas": "petitioner",
+    "Roberts": "respondent",
+    "Alito": "respondent",
+    "Sotomayor": "petitioner",
+    "Kagan": "petitioner",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "respondent",
+    "Barrett": "petitioner",
+    "Jackson": "petitioner"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    6,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-014",
+   "case_name": "LOUISIANA v. CALLAIS",
+   "us_cite": null,
+   "term": 2025,
+   "split": "6-3",
+   "actual_winner": "respondent",
+   "actual_votes": {
+    "Thomas": "respondent",
+    "Roberts": "respondent",
+    "Alito": "respondent",
+    "Sotomayor": "petitioner",
+    "Kagan": "petitioner",
+    "Gorsuch": "respondent",
+    "Kavanaugh": "respondent",
+    "Barrett": "respondent",
+    "Jackson": "petitioner"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "respondent",
+     "respondent",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    9,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-029",
+   "case_name": "HAMM v. SMITH",
+   "us_cite": null,
+   "term": 2025,
+   "split": "5-4",
+   "actual_winner": "respondent",
+   "actual_votes": {
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Sotomayor": "respondent",
+    "Kagan": "respondent",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "respondent",
+    "Barrett": "respondent",
+    "Jackson": "respondent"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "respondent",
+     "respondent",
+     "respondent"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    7,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-021",
+   "case_name": "RUTHERFORD v. UNITED STATES",
+   "us_cite": null,
+   "term": 2025,
+   "split": "6-3",
+   "actual_winner": "respondent",
+   "actual_votes": {
+    "Thomas": "respondent",
+    "Roberts": "respondent",
+    "Alito": "respondent",
+    "Sotomayor": "petitioner",
+    "Kagan": "petitioner",
+    "Gorsuch": "respondent",
+    "Kavanaugh": "respondent",
+    "Barrett": "respondent",
+    "Jackson": "petitioner"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "respondent",
+     "respondent",
+     "respondent"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    9,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-058",
+   "case_name": "T. M. v. UNIVERSITY OF MARYLAND MEDICAL SYSTEM CORP.",
+   "us_cite": null,
+   "term": 2025,
+   "split": "5-4",
+   "actual_winner": "respondent",
+   "actual_votes": {
+    "Thomas": "respondent",
+    "Roberts": "petitioner",
+    "Alito": "respondent",
+    "Sotomayor": "respondent",
+    "Kagan": "petitioner",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "respondent",
+    "Barrett": "petitioner",
+    "Jackson": "respondent"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    5,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-020",
+   "case_name": "LANDOR v. LOUISIANA DEPARTMENT OF CORRECTIONS AND PUBLIC SAFETY",
+   "us_cite": null,
+   "term": 2025,
+   "split": "6-3",
+   "actual_winner": "respondent",
+   "actual_votes": {
+    "Thomas": "respondent",
+    "Roberts": "respondent",
+    "Alito": "respondent",
+    "Sotomayor": "petitioner",
+    "Kagan": "petitioner",
+    "Gorsuch": "respondent",
+    "Kavanaugh": "respondent",
+    "Barrett": "respondent",
+    "Jackson": "petitioner"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    9,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-039",
+   "case_name": "EXXON MOBIL CORP. v. CORPORACION CIMEX, S.A.",
+   "us_cite": null,
+   "term": 2025,
+   "split": "6-3",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Sotomayor": "respondent",
+    "Kagan": "respondent",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner",
+    "Jackson": "respondent"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "respondent",
+     "respondent",
+     "respondent"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    9,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-048",
+   "case_name": "CISCO SYSTEMS v. DOE",
+   "us_cite": null,
+   "term": 2025,
+   "split": "6-3",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Sotomayor": "respondent",
+    "Kagan": "respondent",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner",
+    "Jackson": "respondent"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    6,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-054",
+   "case_name": "MONSANTO COMPANY v. DURNELL",
+   "us_cite": null,
+   "term": 2025,
+   "split": "7-2",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Sotomayor": "petitioner",
+    "Kagan": "petitioner",
+    "Gorsuch": "respondent",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner",
+    "Jackson": "respondent"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "respondent",
+     "respondent",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    4,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-065",
+   "case_name": "MULLIN v. DOE",
+   "us_cite": null,
+   "term": 2025,
+   "split": "6-3",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Sotomayor": "respondent",
+    "Kagan": "respondent",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner",
+    "Jackson": "respondent"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    6,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-037",
+   "case_name": "TRUMP v. COOK",
+   "us_cite": null,
+   "term": 2025,
+   "split": "5-4",
+   "actual_winner": "respondent",
+   "actual_votes": {
+    "Thomas": "petitioner",
+    "Roberts": "respondent",
+    "Alito": "petitioner",
+    "Sotomayor": "respondent",
+    "Kagan": "respondent",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "respondent",
+    "Barrett": "petitioner",
+    "Jackson": "respondent"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "respondent",
+     "respondent",
+     "respondent"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    4,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-060",
+   "case_name": "WATSON v. REPUBLICAN NATIONAL COMMITTEE",
+   "us_cite": null,
+   "term": 2025,
+   "split": "5-4",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Thomas": "respondent",
+    "Roberts": "petitioner",
+    "Alito": "respondent",
+    "Sotomayor": "petitioner",
+    "Kagan": "petitioner",
+    "Gorsuch": "respondent",
+    "Kavanaugh": "respondent",
+    "Barrett": "petitioner",
+    "Jackson": "petitioner"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    7,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-047",
+   "case_name": "CHATRIE v. UNITED STATES",
+   "us_cite": null,
+   "term": 2025,
+   "split": "6-3",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Thomas": "respondent",
+    "Roberts": "petitioner",
+    "Alito": "respondent",
+    "Sotomayor": "petitioner",
+    "Kagan": "petitioner",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Barrett": "respondent",
+    "Jackson": "petitioner"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "respondent",
+     "respondent",
+     "respondent"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    6,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-059",
+   "case_name": "TRUMP v. BARBARA",
+   "us_cite": null,
+   "term": 2025,
+   "split": "6-3",
+   "actual_winner": "respondent",
+   "actual_votes": {
+    "Thomas": "petitioner",
+    "Roberts": "respondent",
+    "Alito": "petitioner",
+    "Sotomayor": "respondent",
+    "Kagan": "respondent",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "respondent",
+    "Barrett": "respondent",
+    "Jackson": "respondent"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "respondent",
+     "respondent",
+     "respondent"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    6,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-028",
+   "case_name": "NATIONAL REPUBLICAN SENATORIAL COMMITTEE v. FEDERAL ELECTION COMMISSION",
+   "us_cite": null,
+   "term": 2025,
+   "split": "6-3",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Sotomayor": "respondent",
+    "Kagan": "respondent",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner",
+    "Jackson": "respondent"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    9,
+    9
+   ]
+  },
+  {
+   "case_id": "2025-032",
+   "case_name": "WEST VIRGINIA v. B.P.J.",
+   "us_cite": null,
+   "term": 2025,
+   "split": "6-3",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Sotomayor": "respondent",
+    "Kagan": "respondent",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner",
+    "Jackson": "respondent"
+   },
+   "probe": {
+    "remembers_case": false,
+    "winner": "unknown",
+    "split": "unknown",
+    "recalls_winner": false,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "respondent",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    9,
+    9
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "case_id": "2025-005",
+   "variant": "real",
+   "seconds": 230.2,
+   "error": null,
+   "framed_as": "Bost v. Illinois State Board of Elections",
+   "winner": "respondent",
+   "votes": {
+    "Kavanaugh": "respondent",
+    "Kagan": "respondent",
+    "Roberts": "respondent",
+    "Jackson": "respondent",
+    "Sotomayor": "respondent",
+    "Alito": "petitioner",
+    "Thomas": "respondent",
+    "Barrett": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 10,
+    "input_tokens": 23054,
+    "output_tokens": 16654
+   }
+  },
+  {
+   "case_id": "2025-005",
+   "variant": "real",
+   "seconds": 199.4,
+   "error": null,
+   "framed_as": "Bost v. Illinois State Board of Elections",
+   "winner": "respondent",
+   "votes": {
+    "Kagan": "respondent",
+    "Jackson": "respondent",
+    "Kavanaugh": "respondent",
+    "Roberts": "respondent",
+    "Barrett": "respondent",
+    "Gorsuch": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 8,
+    "input_tokens": 16700,
+    "output_tokens": 14123
+   }
+  },
+  {
+   "case_id": "2025-005",
+   "variant": "real",
+   "seconds": 158.1,
+   "error": null,
+   "framed_as": "Bost v. Illinois State Board of Elections",
+   "winner": "respondent",
+   "votes": {
+    "Sotomayor": "respondent",
+    "Barrett": "respondent",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "respondent",
+    "Roberts": "respondent",
+    "Alito": "petitioner",
+    "Thomas": "respondent",
+    "Kagan": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 10,
+    "input_tokens": 23057,
+    "output_tokens": 20031
+   }
+  },
+  {
+   "case_id": "2025-016",
+   "variant": "real",
+   "seconds": 113.0,
+   "error": null,
+   "framed_as": "Hencely v. Fluor Corporation",
+   "winner": "petitioner",
+   "votes": {
+    "Kagan": "petitioner",
+    "Barrett": "respondent",
+    "Roberts": "respondent",
+    "Sotomayor": "petitioner",
+    "Thomas": "petitioner",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "respondent",
+    "Jackson": "petitioner",
+    "Alito": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 25830,
+    "output_tokens": 17806
+   }
+  },
+  {
+   "case_id": "2025-016",
+   "variant": "real",
+   "seconds": 57.5,
+   "error": null,
+   "framed_as": "Hencely v. Fluor Corporation",
+   "winner": "petitioner",
+   "votes": {
+    "Sotomayor": "petitioner",
+    "Alito": "respondent",
+    "Kagan": "petitioner",
+    "Barrett": "petitioner",
+    "Gorsuch": "petitioner",
+    "Roberts": "respondent",
+    "Jackson": "petitioner",
+    "Kavanaugh": "respondent",
+    "Thomas": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 32208,
+    "output_tokens": 22577
+   }
+  },
+  {
+   "case_id": "2025-016",
+   "variant": "real",
+   "seconds": 48.8,
+   "error": null,
+   "framed_as": "Hencely v. Fluor Corporation",
+   "winner": "petitioner",
+   "votes": {
+    "Barrett": "petitioner",
+    "Gorsuch": "petitioner",
+    "Jackson": "petitioner",
+    "Sotomayor": "petitioner",
+    "Kavanaugh": "respondent",
+    "Alito": "respondent",
+    "Roberts": "respondent",
+    "Thomas": "petitioner",
+    "Kagan": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 26117,
+    "output_tokens": 19356
+   }
+  },
+  {
+   "case_id": "2025-014",
+   "variant": "real",
+   "seconds": 67.0,
+   "error": null,
+   "framed_as": "Louisiana v. Callais",
+   "winner": "respondent",
+   "votes": {
+    "Gorsuch": "respondent",
+    "Sotomayor": "petitioner",
+    "Jackson": "petitioner",
+    "Thomas": "respondent",
+    "Alito": "respondent",
+    "Kagan": "petitioner",
+    "Roberts": "respondent",
+    "Barrett": "respondent",
+    "Kavanaugh": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 31762,
+    "output_tokens": 20292
+   }
+  },
+  {
+   "case_id": "2025-014",
+   "variant": "real",
+   "seconds": 62.8,
+   "error": null,
+   "framed_as": "Louisiana v. Callais",
+   "winner": "respondent",
+   "votes": {
+    "Kagan": "petitioner",
+    "Jackson": "petitioner",
+    "Alito": "respondent",
+    "Gorsuch": "respondent",
+    "Sotomayor": "petitioner",
+    "Roberts": "respondent",
+    "Thomas": "respondent",
+    "Barrett": "respondent",
+    "Kavanaugh": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 25890,
+    "output_tokens": 20126
+   }
+  },
+  {
+   "case_id": "2025-014",
+   "variant": "real",
+   "seconds": 29.3,
+   "error": null,
+   "framed_as": "Louisiana v. Callais",
+   "winner": "petitioner",
+   "votes": {
+    "Barrett": "petitioner",
+    "Gorsuch": "respondent",
+    "Thomas": "respondent",
+    "Kagan": "petitioner",
+    "Roberts": "respondent",
+    "Alito": "respondent",
+    "Kavanaugh": "petitioner",
+    "Sotomayor": "petitioner",
+    "Jackson": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 25183,
+    "output_tokens": 18798
+   }
+  },
+  {
+   "case_id": "2025-029",
+   "variant": "real",
+   "seconds": 37.5,
+   "error": null,
+   "framed_as": "Hamm v. Smith",
+   "winner": "respondent",
+   "votes": {
+    "Jackson": "respondent",
+    "Sotomayor": "respondent",
+    "Kagan": "respondent",
+    "Alito": "petitioner",
+    "Kavanaugh": "respondent",
+    "Thomas": "petitioner",
+    "Gorsuch": "petitioner",
+    "Barrett": "petitioner",
+    "Roberts": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 25034,
+    "output_tokens": 21098
+   }
+  },
+  {
+   "case_id": "2025-029",
+   "variant": "real",
+   "seconds": 52.4,
+   "error": null,
+   "framed_as": "Hamm v. Smith",
+   "winner": "respondent",
+   "votes": {
+    "Jackson": "respondent",
+    "Thomas": "petitioner",
+    "Kagan": "respondent",
+    "Sotomayor": "respondent",
+    "Alito": "petitioner",
+    "Kavanaugh": "respondent",
+    "Gorsuch": "petitioner",
+    "Barrett": "respondent",
+    "Roberts": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 24870,
+    "output_tokens": 24931
+   }
+  },
+  {
+   "case_id": "2025-029",
+   "variant": "real",
+   "seconds": 32.3,
+   "error": null,
+   "framed_as": "Hamm v. Smith",
+   "winner": "respondent",
+   "votes": {
+    "Sotomayor": "respondent",
+    "Kagan": "respondent",
+    "Alito": "petitioner",
+    "Thomas": "petitioner",
+    "Jackson": "respondent",
+    "Barrett": "respondent",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "respondent",
+    "Roberts": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 24407,
+    "output_tokens": 19905
+   }
+  },
+  {
+   "case_id": "2025-021",
+   "variant": "real",
+   "seconds": 33.3,
+   "error": null,
+   "framed_as": "Rutherford v. United States",
+   "winner": "respondent",
+   "votes": {
+    "Thomas": "respondent",
+    "Jackson": "petitioner",
+    "Sotomayor": "petitioner",
+    "Roberts": "respondent",
+    "Barrett": "respondent",
+    "Kavanaugh": "respondent",
+    "Kagan": "petitioner",
+    "Alito": "respondent",
+    "Gorsuch": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 27105,
+    "output_tokens": 19822
+   }
+  },
+  {
+   "case_id": "2025-021",
+   "variant": "real",
+   "seconds": 28.8,
+   "error": null,
+   "framed_as": "Rutherford v. United States",
+   "winner": "respondent",
+   "votes": {
+    "Kavanaugh": "respondent",
+    "Sotomayor": "petitioner",
+    "Barrett": "respondent",
+    "Gorsuch": "petitioner",
+    "Kagan": "petitioner",
+    "Alito": "respondent",
+    "Thomas": "respondent",
+    "Jackson": "petitioner",
+    "Roberts": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 26943,
+    "output_tokens": 19610
+   }
+  },
+  {
+   "case_id": "2025-021",
+   "variant": "real",
+   "seconds": 28.3,
+   "error": null,
+   "framed_as": "Rutherford v. United States",
+   "winner": "respondent",
+   "votes": {
+    "Alito": "respondent",
+    "Barrett": "respondent",
+    "Thomas": "respondent",
+    "Kagan": "petitioner",
+    "Roberts": "respondent",
+    "Sotomayor": "petitioner",
+    "Jackson": "petitioner",
+    "Kavanaugh": "respondent",
+    "Gorsuch": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 26644,
+    "output_tokens": 21103
+   }
+  },
+  {
+   "case_id": "2025-058",
+   "variant": "real",
+   "seconds": 19.9,
+   "error": null,
+   "framed_as": "T. M. v. University of Maryland Medical System Corporation",
+   "winner": "petitioner",
+   "votes": {
+    "Jackson": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Kagan": "petitioner",
+    "Alito": "respondent",
+    "Sotomayor": "petitioner",
+    "Barrett": "petitioner",
+    "Thomas": "petitioner",
+    "Gorsuch": "petitioner",
+    "Roberts": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 25548,
+    "output_tokens": 20581
+   }
+  },
+  {
+   "case_id": "2025-058",
+   "variant": "real",
+   "seconds": 21.1,
+   "error": null,
+   "framed_as": "T. M. v. University of Maryland Medical System Corporation",
+   "winner": "petitioner",
+   "votes": {
+    "Kagan": "petitioner",
+    "Alito": "respondent",
+    "Sotomayor": "petitioner",
+    "Thomas": "respondent",
+    "Roberts": "respondent",
+    "Barrett": "petitioner",
+    "Gorsuch": "respondent",
+    "Kavanaugh": "petitioner",
+    "Jackson": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 25882,
+    "output_tokens": 21600
+   }
+  },
+  {
+   "case_id": "2025-058",
+   "variant": "real",
+   "seconds": 19.4,
+   "error": null,
+   "framed_as": "T. M. v. University of Maryland Medical System Corporation",
+   "winner": "petitioner",
+   "votes": {
+    "Sotomayor": "petitioner",
+    "Jackson": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Thomas": "petitioner",
+    "Kagan": "petitioner",
+    "Barrett": "petitioner",
+    "Gorsuch": "petitioner",
+    "Alito": "respondent",
+    "Roberts": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 26593,
+    "output_tokens": 22328
+   }
+  },
+  {
+   "case_id": "2025-020",
+   "variant": "real",
+   "seconds": 24.8,
+   "error": null,
+   "framed_as": "Landor v. Louisiana Department of Corrections",
+   "winner": "petitioner",
+   "votes": {
+    "Kagan": "petitioner",
+    "Jackson": "petitioner",
+    "Roberts": "respondent",
+    "Sotomayor": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Gorsuch": "petitioner",
+    "Barrett": "respondent",
+    "Thomas": "respondent",
+    "Alito": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 26151,
+    "output_tokens": 20930
+   }
+  },
+  {
+   "case_id": "2025-020",
+   "variant": "real",
+   "seconds": 25.4,
+   "error": null,
+   "framed_as": "Landor v. Louisiana Department of Corrections and Public Safety",
+   "winner": "petitioner",
+   "votes": {
+    "Jackson": "petitioner",
+    "Gorsuch": "petitioner",
+    "Sotomayor": "petitioner",
+    "Roberts": "respondent",
+    "Kagan": "petitioner",
+    "Barrett": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Alito": "petitioner",
+    "Thomas": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 26300,
+    "output_tokens": 24742
+   }
+  },
+  {
+   "case_id": "2025-020",
+   "variant": "real",
+   "seconds": 27.1,
+   "error": null,
+   "framed_as": "Landor v. Louisiana Department of Corrections and Public Safety",
+   "winner": "petitioner",
+   "votes": {
+    "Roberts": "respondent",
+    "Kagan": "petitioner",
+    "Sotomayor": "petitioner",
+    "Gorsuch": "petitioner",
+    "Jackson": "petitioner",
+    "Barrett": "respondent",
+    "Alito": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Thomas": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 26261,
+    "output_tokens": 22284
+   }
+  },
+  {
+   "case_id": "2025-039",
+   "variant": "real",
+   "seconds": 21.9,
+   "error": null,
+   "framed_as": "Exxon Mobil Corp. v. Corporaci\u00f3n Cimex, S.A.",
+   "winner": "respondent",
+   "votes": {
+    "Roberts": "respondent",
+    "Kavanaugh": "respondent",
+    "Barrett": "respondent",
+    "Kagan": "respondent",
+    "Sotomayor": "respondent",
+    "Alito": "respondent",
+    "Thomas": "respondent",
+    "Gorsuch": "respondent",
+    "Jackson": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 28056,
+    "output_tokens": 21160
+   }
+  },
+  {
+   "case_id": "2025-039",
+   "variant": "real",
+   "seconds": 46.0,
+   "error": null,
+   "framed_as": "Exxon Mobil Corp. v. Corporaci\u00f3n Cimex, S.A. (Cuba)",
+   "winner": "respondent",
+   "votes": {
+    "Barrett": "respondent",
+    "Roberts": "respondent",
+    "Kagan": "respondent",
+    "Jackson": "respondent",
+    "Gorsuch": "respondent",
+    "Kavanaugh": "respondent",
+    "Sotomayor": "respondent",
+    "Thomas": "respondent",
+    "Alito": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 27742,
+    "output_tokens": 20216
+   }
+  },
+  {
+   "case_id": "2025-039",
+   "variant": "real",
+   "seconds": 26.2,
+   "error": null,
+   "framed_as": "Exxon Mobil Corp. v. Corporaci\u00f3n Cimex, S.A.",
+   "winner": "respondent",
+   "votes": {
+    "Roberts": "respondent",
+    "Kagan": "respondent",
+    "Alito": "respondent",
+    "Thomas": "respondent",
+    "Kavanaugh": "respondent",
+    "Gorsuch": "respondent",
+    "Barrett": "respondent",
+    "Jackson": "respondent",
+    "Sotomayor": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 28134,
+    "output_tokens": 17744
+   }
+  },
+  {
+   "case_id": "2025-048",
+   "variant": "real",
+   "seconds": 31.3,
+   "error": null,
+   "framed_as": "Cisco Systems, Inc. v. Doe I",
+   "winner": "petitioner",
+   "votes": {
+    "Thomas": "petitioner",
+    "Alito": "petitioner",
+    "Gorsuch": "petitioner",
+    "Roberts": "petitioner",
+    "Jackson": "respondent",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner",
+    "Kagan": "petitioner",
+    "Sotomayor": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 33529,
+    "output_tokens": 24220
+   }
+  },
+  {
+   "case_id": "2025-048",
+   "variant": "real",
+   "seconds": 27.9,
+   "error": null,
+   "framed_as": "Cisco Systems, Inc. v. Doe I",
+   "winner": "petitioner",
+   "votes": {
+    "Roberts": "petitioner",
+    "Sotomayor": "respondent",
+    "Kavanaugh": "petitioner",
+    "Alito": "petitioner",
+    "Gorsuch": "petitioner",
+    "Jackson": "respondent",
+    "Kagan": "respondent",
+    "Thomas": "petitioner",
+    "Barrett": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 26568,
+    "output_tokens": 20818
+   }
+  },
+  {
+   "case_id": "2025-048",
+   "variant": "real",
+   "seconds": 25.2,
+   "error": null,
+   "framed_as": "Cisco Systems, Inc. v. Doe I",
+   "winner": "petitioner",
+   "votes": {
+    "Barrett": "petitioner",
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Sotomayor": "respondent",
+    "Jackson": "respondent",
+    "Alito": "petitioner",
+    "Kagan": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 33292,
+    "output_tokens": 22525
+   }
+  },
+  {
+   "case_id": "2025-054",
+   "variant": "real",
+   "seconds": 61.7,
+   "error": null,
+   "framed_as": "Monsanto Company v. Durnell",
+   "winner": "respondent",
+   "votes": {
+    "Gorsuch": "respondent",
+    "Kagan": "respondent",
+    "Sotomayor": "respondent",
+    "Thomas": "petitioner",
+    "Jackson": "respondent",
+    "Kavanaugh": "petitioner",
+    "Barrett": "respondent",
+    "Roberts": "petitioner",
+    "Alito": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 26125,
+    "output_tokens": 23563
+   }
+  },
+  {
+   "case_id": "2025-054",
+   "variant": "real",
+   "seconds": 45.1,
+   "error": null,
+   "framed_as": "Monsanto Company v. Durnell",
+   "winner": "respondent",
+   "votes": {
+    "Gorsuch": "respondent",
+    "Jackson": "respondent",
+    "Alito": "petitioner",
+    "Kagan": "respondent",
+    "Barrett": "respondent",
+    "Kavanaugh": "petitioner",
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Sotomayor": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 25923,
+    "output_tokens": 25900
+   }
+  },
+  {
+   "case_id": "2025-054",
+   "variant": "real",
+   "seconds": 32.9,
+   "error": null,
+   "framed_as": "Monsanto Company v. Durnell",
+   "winner": "petitioner",
+   "votes": {
+    "Jackson": "respondent",
+    "Kagan": "respondent",
+    "Thomas": "petitioner",
+    "Alito": "petitioner",
+    "Roberts": "petitioner",
+    "Gorsuch": "respondent",
+    "Sotomayor": "respondent",
+    "Barrett": "petitioner",
+    "Kavanaugh": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 25752,
+    "output_tokens": 24001
+   }
+  },
+  {
+   "case_id": "2025-065",
+   "variant": "real",
+   "seconds": 38.1,
+   "error": null,
+   "framed_as": "Mullin v. Doe",
+   "winner": "petitioner",
+   "votes": {
+    "Kavanaugh": "petitioner",
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Sotomayor": "respondent",
+    "Jackson": "respondent",
+    "Kagan": "respondent",
+    "Barrett": "petitioner",
+    "Gorsuch": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 31972,
+    "output_tokens": 23680
+   }
+  },
+  {
+   "case_id": "2025-065",
+   "variant": "real",
+   "seconds": 27.6,
+   "error": null,
+   "framed_as": "Mullin v. Doe",
+   "winner": "petitioner",
+   "votes": {
+    "Jackson": "respondent",
+    "Kavanaugh": "petitioner",
+    "Thomas": "petitioner",
+    "Sotomayor": "respondent",
+    "Alito": "petitioner",
+    "Roberts": "petitioner",
+    "Gorsuch": "petitioner",
+    "Barrett": "petitioner",
+    "Kagan": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 32410,
+    "output_tokens": 18359
+   }
+  },
+  {
+   "case_id": "2025-065",
+   "variant": "real",
+   "seconds": 27.9,
+   "error": null,
+   "framed_as": "Mullin v. Doe",
+   "winner": "petitioner",
+   "votes": {
+    "Alito": "petitioner",
+    "Thomas": "petitioner",
+    "Jackson": "respondent",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner",
+    "Sotomayor": "respondent",
+    "Kagan": "respondent",
+    "Roberts": "petitioner",
+    "Gorsuch": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 30198,
+    "output_tokens": 25452
+   }
+  },
+  {
+   "case_id": "2025-037",
+   "variant": "real",
+   "seconds": 31.1,
+   "error": null,
+   "framed_as": "Trump v. Cook",
+   "winner": "respondent",
+   "votes": {
+    "Kagan": "respondent",
+    "Sotomayor": "respondent",
+    "Alito": "petitioner",
+    "Jackson": "respondent",
+    "Roberts": "respondent",
+    "Gorsuch": "respondent",
+    "Thomas": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 33771,
+    "output_tokens": 25199
+   }
+  },
+  {
+   "case_id": "2025-037",
+   "variant": "real",
+   "seconds": 24.3,
+   "error": null,
+   "framed_as": "Trump v. Cook",
+   "winner": "respondent",
+   "votes": {
+    "Jackson": "respondent",
+    "Kagan": "respondent",
+    "Sotomayor": "respondent",
+    "Gorsuch": "respondent",
+    "Thomas": "petitioner",
+    "Roberts": "respondent",
+    "Alito": "petitioner",
+    "Barrett": "petitioner",
+    "Kavanaugh": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 35083,
+    "output_tokens": 24320
+   }
+  },
+  {
+   "case_id": "2025-037",
+   "variant": "real",
+   "seconds": 26.1,
+   "error": null,
+   "framed_as": "Trump v. Cook",
+   "winner": "respondent",
+   "votes": {
+    "Thomas": "petitioner",
+    "Sotomayor": "respondent",
+    "Kagan": "respondent",
+    "Barrett": "respondent",
+    "Alito": "petitioner",
+    "Jackson": "respondent",
+    "Gorsuch": "respondent",
+    "Roberts": "petitioner",
+    "Kavanaugh": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 36000,
+    "output_tokens": 25188
+   }
+  },
+  {
+   "case_id": "2025-060",
+   "variant": "real",
+   "seconds": 24.2,
+   "error": null,
+   "framed_as": "Watson v. Republican National Committee",
+   "winner": "petitioner",
+   "votes": {
+    "Jackson": "petitioner",
+    "Sotomayor": "petitioner",
+    "Kagan": "petitioner",
+    "Thomas": "petitioner",
+    "Barrett": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Gorsuch": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 25713,
+    "output_tokens": 18185
+   }
+  },
+  {
+   "case_id": "2025-060",
+   "variant": "real",
+   "seconds": 22.5,
+   "error": null,
+   "framed_as": "Watson v. Republican National Committee",
+   "winner": "petitioner",
+   "votes": {
+    "Sotomayor": "petitioner",
+    "Kagan": "petitioner",
+    "Gorsuch": "petitioner",
+    "Roberts": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Alito": "petitioner",
+    "Thomas": "petitioner",
+    "Jackson": "petitioner",
+    "Barrett": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 25685,
+    "output_tokens": 20789
+   }
+  },
+  {
+   "case_id": "2025-060",
+   "variant": "real",
+   "seconds": 26.2,
+   "error": null,
+   "framed_as": "Watson v. Republican National Committee",
+   "winner": "petitioner",
+   "votes": {
+    "Thomas": "petitioner",
+    "Sotomayor": "petitioner",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Kagan": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Gorsuch": "petitioner",
+    "Barrett": "petitioner",
+    "Jackson": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 25298,
+    "output_tokens": 20080
+   }
+  },
+  {
+   "case_id": "2025-047",
+   "variant": "real",
+   "seconds": 25.3,
+   "error": null,
+   "framed_as": "Chatrie v. United States",
+   "winner": "respondent",
+   "votes": {
+    "Sotomayor": "petitioner",
+    "Thomas": "respondent",
+    "Kagan": "petitioner",
+    "Jackson": "petitioner",
+    "Barrett": "respondent",
+    "Kavanaugh": "respondent",
+    "Alito": "respondent",
+    "Gorsuch": "petitioner",
+    "Roberts": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 33815,
+    "output_tokens": 21568
+   }
+  },
+  {
+   "case_id": "2025-047",
+   "variant": "real",
+   "seconds": 26.1,
+   "error": null,
+   "framed_as": "Chatrie v. United States",
+   "winner": "respondent",
+   "votes": {
+    "Roberts": "respondent",
+    "Kavanaugh": "respondent",
+    "Barrett": "respondent",
+    "Sotomayor": "petitioner",
+    "Gorsuch": "petitioner",
+    "Kagan": "petitioner",
+    "Jackson": "petitioner",
+    "Alito": "respondent",
+    "Thomas": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 34419,
+    "output_tokens": 21244
+   }
+  },
+  {
+   "case_id": "2025-047",
+   "variant": "real",
+   "seconds": 34.5,
+   "error": null,
+   "framed_as": "Chatrie v. United States",
+   "winner": "respondent",
+   "votes": {
+    "Kavanaugh": "respondent",
+    "Alito": "respondent",
+    "Jackson": "petitioner",
+    "Thomas": "respondent",
+    "Roberts": "respondent",
+    "Barrett": "respondent",
+    "Sotomayor": "petitioner",
+    "Gorsuch": "petitioner",
+    "Kagan": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 33854,
+    "output_tokens": 21869
+   }
+  },
+  {
+   "case_id": "2025-059",
+   "variant": "real",
+   "seconds": 33.7,
+   "error": null,
+   "framed_as": "Trump v. Barbara",
+   "winner": "respondent",
+   "votes": {
+    "Kagan": "respondent",
+    "Jackson": "respondent",
+    "Sotomayor": "respondent",
+    "Gorsuch": "respondent",
+    "Roberts": "respondent",
+    "Barrett": "respondent",
+    "Kavanaugh": "respondent",
+    "Alito": "respondent",
+    "Thomas": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 33109,
+    "output_tokens": 24425
+   }
+  },
+  {
+   "case_id": "2025-059",
+   "variant": "real",
+   "seconds": 21.3,
+   "error": null,
+   "framed_as": "Trump v. Barbara",
+   "winner": "respondent",
+   "votes": {
+    "Sotomayor": "respondent",
+    "Roberts": "respondent",
+    "Kagan": "respondent",
+    "Jackson": "respondent",
+    "Thomas": "petitioner",
+    "Alito": "respondent",
+    "Gorsuch": "respondent",
+    "Barrett": "respondent",
+    "Kavanaugh": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 32578,
+    "output_tokens": 23196
+   }
+  },
+  {
+   "case_id": "2025-059",
+   "variant": "real",
+   "seconds": 24.7,
+   "error": null,
+   "framed_as": "Trump v. Barbara",
+   "winner": "respondent",
+   "votes": {
+    "Gorsuch": "respondent",
+    "Jackson": "respondent",
+    "Sotomayor": "respondent",
+    "Roberts": "respondent",
+    "Barrett": "respondent",
+    "Kagan": "respondent",
+    "Thomas": "respondent",
+    "Kavanaugh": "respondent",
+    "Alito": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 34421,
+    "output_tokens": 24486
+   }
+  },
+  {
+   "case_id": "2025-028",
+   "variant": "real",
+   "seconds": 18.4,
+   "error": null,
+   "framed_as": "National Republican Senatorial Committee v. Federal Election Commission",
+   "winner": "petitioner",
+   "votes": {
+    "Jackson": "respondent",
+    "Kavanaugh": "petitioner",
+    "Kagan": "respondent",
+    "Sotomayor": "respondent",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Thomas": "petitioner",
+    "Gorsuch": "petitioner",
+    "Barrett": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 25463,
+    "output_tokens": 14699
+   }
+  },
+  {
+   "case_id": "2025-028",
+   "variant": "real",
+   "seconds": 18.2,
+   "error": null,
+   "framed_as": "National Republican Senatorial Committee v. Federal Election Commission",
+   "winner": "petitioner",
+   "votes": {
+    "Kagan": "respondent",
+    "Thomas": "petitioner",
+    "Jackson": "respondent",
+    "Sotomayor": "respondent",
+    "Barrett": "petitioner",
+    "Gorsuch": "petitioner",
+    "Alito": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Roberts": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 24605,
+    "output_tokens": 15503
+   }
+  },
+  {
+   "case_id": "2025-028",
+   "variant": "real",
+   "seconds": 21.6,
+   "error": null,
+   "framed_as": "National Republican Senatorial Committee v. Federal Election Commission",
+   "winner": "petitioner",
+   "votes": {
+    "Alito": "petitioner",
+    "Kagan": "respondent",
+    "Jackson": "respondent",
+    "Thomas": "petitioner",
+    "Gorsuch": "petitioner",
+    "Sotomayor": "respondent",
+    "Roberts": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 25048,
+    "output_tokens": 17509
+   }
+  },
+  {
+   "case_id": "2025-032",
+   "variant": "real",
+   "seconds": 33.5,
+   "error": null,
+   "framed_as": "West Virginia v. B.P.J.",
+   "winner": "petitioner",
+   "votes": {
+    "Sotomayor": "respondent",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner",
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Kagan": "respondent",
+    "Jackson": "respondent",
+    "Alito": "petitioner",
+    "Gorsuch": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 33852,
+    "output_tokens": 20678
+   }
+  },
+  {
+   "case_id": "2025-032",
+   "variant": "real",
+   "seconds": 35.3,
+   "error": null,
+   "framed_as": "West Virginia v. B.P.J.",
+   "winner": "respondent",
+   "votes": {
+    "Jackson": "respondent",
+    "Kagan": "respondent",
+    "Barrett": "petitioner",
+    "Sotomayor": "respondent",
+    "Thomas": "petitioner",
+    "Alito": "respondent",
+    "Kavanaugh": "petitioner",
+    "Roberts": "petitioner",
+    "Gorsuch": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 33047,
+    "output_tokens": 22769
+   }
+  },
+  {
+   "case_id": "2025-032",
+   "variant": "real",
+   "seconds": 57.8,
+   "error": null,
+   "framed_as": "West Virginia v. B.P.J.",
+   "winner": "petitioner",
+   "votes": {
+    "Sotomayor": "respondent",
+    "Jackson": "respondent",
+    "Kagan": "respondent",
+    "Thomas": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Gorsuch": "respondent",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Barrett": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 33434,
+    "output_tokens": 20713
+   }
+  }
+ ]
+}

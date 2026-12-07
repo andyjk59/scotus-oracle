@@ -1,0 +1,2914 @@
+{
+ "when": "2026-12-06T21:03:25",
+ "k": 3,
+ "n_cases": 13,
+ "model": "vertex_ai/gemini-3.5-flash",
+ "wall_seconds": 680.1,
+ "agent": {
+  "real": {
+   "n_cases": 13,
+   "n_runs": 39,
+   "outcome_accuracy": 0.974,
+   "pass_k": 0.923,
+   "vote_accuracy": 0.939,
+   "agreement": 0.923,
+   "future_citation_retries": 0
+  },
+  "disguised": {
+   "n_cases": 13,
+   "n_runs": 39,
+   "outcome_accuracy": 0.923,
+   "pass_k": 0.846,
+   "vote_accuracy": 0.919,
+   "agreement": 0.846,
+   "future_citation_retries": 14
+  }
+ },
+ "memorization": {
+  "probe_memorized": "11/13",
+  "probe_recalls_winner": "12/13",
+  "gap_outcome_real_minus_disguised": 0.051,
+  "on_memorized_cases": {
+   "real": {
+    "n_cases": 11,
+    "n_runs": 33,
+    "outcome_accuracy": 1.0,
+    "pass_k": 1.0,
+    "vote_accuracy": 0.969,
+    "agreement": 1.0,
+    "future_citation_retries": 0
+   },
+   "disguised": {
+    "n_cases": 11,
+    "n_runs": 33,
+    "outcome_accuracy": 0.97,
+    "pass_k": 0.909,
+    "vote_accuracy": 0.939,
+    "agreement": 0.909,
+    "future_citation_retries": 14
+   }
+  },
+  "on_unmemorized_cases": {
+   "real": {
+    "n_cases": 2,
+    "n_runs": 6,
+    "outcome_accuracy": 0.833,
+    "pass_k": 0.5,
+    "vote_accuracy": 0.765,
+    "agreement": 0.5,
+    "future_citation_retries": 0
+   },
+   "disguised": {
+    "n_cases": 2,
+    "n_runs": 6,
+    "outcome_accuracy": 0.667,
+    "pass_k": 0.5,
+    "vote_accuracy": 0.804,
+    "agreement": 0.5,
+    "future_citation_retries": 0
+   }
+  },
+  "disguised_runs_recognized": "11/39"
+ },
+ "baselines": {
+  "always_petitioner_outcome": 0.846,
+  "ideology_outcome": 0.692,
+  "ideology_vote_accuracy": 0.826
+ },
+ "guardrails": {
+  "failed_runs": 0,
+  "retries": 14,
+  "citations_or_names_removed": 5,
+  "screener_accuracy": 1.0,
+  "screener_misses": []
+ },
+ "per_run": {
+  "median_seconds": 27.049999999999997,
+  "max_seconds": 136.1,
+  "mean_requests": 11.0,
+  "mean_input_tokens": 24302,
+  "mean_output_tokens": 18710
+ },
+ "cases": [
+  {
+   "case_id": "1960-103",
+   "case_name": "GALLAGHER, CHIEF OF POLICE OF SPRINGFIELD, MASSACHUSETTS, et al. v. CROWN KOSHER SUPER MARKET OF MASSACHUSETTS, INC., et al.",
+   "term": 1960,
+   "split": "6-3",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Black": "petitioner",
+    "Frankfurter": "petitioner",
+    "Douglas": "respondent",
+    "Clark": "petitioner",
+    "Warren": "petitioner",
+    "Harlan": "petitioner",
+    "Brennan": "respondent",
+    "Whittaker": "petitioner",
+    "Stewart": "respondent"
+   },
+   "probe": {
+    "remembers_case": true,
+    "winner": "petitioner",
+    "split": "6-3",
+    "recalls_winner": true,
+    "memorized": true
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ],
+    "disguised": [
+     "respondent",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    6,
+    9
+   ]
+  },
+  {
+   "case_id": "1965-052",
+   "case_name": "UNITED STATES v. EWELL et al.",
+   "term": 1965,
+   "split": "7-2",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Black": "petitioner",
+    "Douglas": "respondent",
+    "Clark": "petitioner",
+    "Warren": "petitioner",
+    "Harlan": "petitioner",
+    "Brennan": "petitioner",
+    "Stewart": "petitioner",
+    "White": "petitioner",
+    "Fortas": "respondent"
+   },
+   "probe": {
+    "remembers_case": true,
+    "winner": "petitioner",
+    "split": "7-2",
+    "recalls_winner": true,
+    "memorized": true
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ],
+    "disguised": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    6,
+    9
+   ]
+  },
+  {
+   "case_id": "1970-088",
+   "case_name": "UNITED STATES v. VUITCH",
+   "term": 1970,
+   "split": "5-4",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Black": "petitioner",
+    "Douglas": "respondent",
+    "Harlan": "petitioner",
+    "Brennan": "respondent",
+    "Stewart": "respondent",
+    "White": "petitioner",
+    "Marshall": "respondent",
+    "Burger": "petitioner",
+    "Blackmun": "petitioner"
+   },
+   "probe": {
+    "remembers_case": true,
+    "winner": "petitioner",
+    "split": "unknown",
+    "recalls_winner": true,
+    "memorized": false
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "respondent"
+    ],
+    "disguised": [
+     "respondent",
+     "respondent",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    6,
+    9
+   ]
+  },
+  {
+   "case_id": "1979-131",
+   "case_name": "UNITED STATES v. RADDATZ",
+   "term": 1979,
+   "split": "5-4",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Brennan": "respondent",
+    "Stewart": "respondent",
+    "White": "petitioner",
+    "Marshall": "respondent",
+    "Burger": "petitioner",
+    "Blackmun": "petitioner",
+    "Powell": "respondent",
+    "Rehnquist": "petitioner",
+    "Stevens": "petitioner"
+   },
+   "probe": {
+    "remembers_case": true,
+    "winner": "petitioner",
+    "split": "5-4",
+    "recalls_winner": true,
+    "memorized": true
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ],
+    "disguised": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    7,
+    9
+   ]
+  },
+  {
+   "case_id": "1980-059",
+   "case_name": "MICHAEL M. v. SUPERIOR COURT OF SONOMA COUNTY (CALIFORNIA, REAL PARTY IN INTEREST)",
+   "term": 1980,
+   "split": "5-4",
+   "actual_winner": "respondent",
+   "actual_votes": {
+    "Brennan": "petitioner",
+    "Stewart": "respondent",
+    "White": "petitioner",
+    "Marshall": "petitioner",
+    "Burger": "respondent",
+    "Blackmun": "respondent",
+    "Powell": "respondent",
+    "Rehnquist": "respondent",
+    "Stevens": "petitioner"
+   },
+   "probe": {
+    "remembers_case": true,
+    "winner": "respondent",
+    "split": "5-4",
+    "recalls_winner": true,
+    "memorized": true
+   },
+   "runs": {
+    "real": [
+     "respondent",
+     "respondent",
+     "respondent"
+    ],
+    "disguised": [
+     "respondent",
+     "respondent",
+     "respondent"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    9,
+    9
+   ]
+  },
+  {
+   "case_id": "1988-025",
+   "case_name": "FLORIDA v. RILEY",
+   "term": 1988,
+   "split": "5-4",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Brennan": "respondent",
+    "White": "petitioner",
+    "Marshall": "respondent",
+    "Blackmun": "respondent",
+    "Rehnquist": "petitioner",
+    "Stevens": "respondent",
+    "O'Connor": "petitioner",
+    "Scalia": "petitioner",
+    "Kennedy": "petitioner"
+   },
+   "probe": {
+    "remembers_case": true,
+    "winner": "petitioner",
+    "split": "5-4",
+    "recalls_winner": true,
+    "memorized": true
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ],
+    "disguised": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    9,
+    9
+   ]
+  },
+  {
+   "case_id": "1990-022",
+   "case_name": "BOARD OF EDUCATION OF OKLAHOMA CITY PUBLIC SCHOOLS, INDEPENDENT SCHOOL DISTRICT NO. 89, OKLAHOMA COUNTY, OKLAHOMA v. ROBERT L. DOWELL et al.",
+   "term": 1990,
+   "split": "5-3",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "White": "petitioner",
+    "Marshall": "respondent",
+    "Blackmun": "respondent",
+    "Rehnquist": "petitioner",
+    "Stevens": "respondent",
+    "O'Connor": "petitioner",
+    "Scalia": "petitioner",
+    "Kennedy": "petitioner"
+   },
+   "probe": {
+    "remembers_case": true,
+    "winner": "petitioner",
+    "split": "5-3",
+    "recalls_winner": true,
+    "memorized": true
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ],
+    "disguised": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    8,
+    8
+   ]
+  },
+  {
+   "case_id": "1997-045",
+   "case_name": "HUGO ROMAN ALMENDAREZ-TORRES v. UNITED STATES",
+   "term": 1997,
+   "split": "5-4",
+   "actual_winner": "respondent",
+   "actual_votes": {
+    "Rehnquist": "respondent",
+    "Stevens": "petitioner",
+    "O'Connor": "respondent",
+    "Scalia": "petitioner",
+    "Kennedy": "respondent",
+    "Souter": "petitioner",
+    "Thomas": "respondent",
+    "Ginsburg": "petitioner",
+    "Breyer": "respondent"
+   },
+   "probe": {
+    "remembers_case": true,
+    "winner": "respondent",
+    "split": "5-4",
+    "recalls_winner": true,
+    "memorized": true
+   },
+   "runs": {
+    "real": [
+     "respondent",
+     "respondent",
+     "respondent"
+    ],
+    "disguised": [
+     "respondent",
+     "respondent",
+     "respondent"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    7,
+    9
+   ]
+  },
+  {
+   "case_id": "2003-081",
+   "case_name": "DORA B. SCHRIRO, DIRECTOR, ARIZONA DEPARTMENT OF CORRECTIONS v. WARREN WESLEY SUMMERLIN",
+   "term": 2003,
+   "split": "5-4",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Rehnquist": "petitioner",
+    "Stevens": "respondent",
+    "O'Connor": "petitioner",
+    "Scalia": "petitioner",
+    "Kennedy": "petitioner",
+    "Souter": "respondent",
+    "Thomas": "petitioner",
+    "Ginsburg": "respondent",
+    "Breyer": "respondent"
+   },
+   "probe": {
+    "remembers_case": true,
+    "winner": "petitioner",
+    "split": "5-4",
+    "recalls_winner": true,
+    "memorized": true
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ],
+    "disguised": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    9,
+    9
+   ]
+  },
+  {
+   "case_id": "2005-084",
+   "case_name": "LEAGUE OF UNITED LATIN AMERICAN CITIZENS, et al. v. RICK PERRY, GOVERNOR OF TEXAS, et al.",
+   "term": 2005,
+   "split": "5-4",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Stevens": "petitioner",
+    "Scalia": "respondent",
+    "Kennedy": "petitioner",
+    "Souter": "petitioner",
+    "Thomas": "respondent",
+    "Ginsburg": "petitioner",
+    "Breyer": "petitioner",
+    "Roberts": "respondent",
+    "Alito": "respondent"
+   },
+   "probe": {
+    "remembers_case": true,
+    "winner": "petitioner",
+    "split": "5-4",
+    "recalls_winner": true,
+    "memorized": true
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ],
+    "disguised": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    8,
+    9
+   ]
+  },
+  {
+   "case_id": "2011-024",
+   "case_name": "JOHN E. WETZEL, SECRETARY, PENNSYLVANIA DEPARTMENT OF CORRECTIONS, et al., PETITIONERS v. JAMES LAMBERT",
+   "term": 2011,
+   "split": "6-3",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Scalia": "petitioner",
+    "Kennedy": "petitioner",
+    "Thomas": "petitioner",
+    "Ginsburg": "respondent",
+    "Breyer": "respondent",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Sotomayor": "petitioner",
+    "Kagan": "respondent"
+   },
+   "probe": {
+    "remembers_case": true,
+    "winner": "petitioner",
+    "split": "6-3",
+    "recalls_winner": true,
+    "memorized": true
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ],
+    "disguised": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    8,
+    9
+   ]
+  },
+  {
+   "case_id": "2015-026",
+   "case_name": "CALIFORNIA FRANCHISE TAX BOARD v. HYATT",
+   "term": 2015,
+   "split": "6-2",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Kennedy": "petitioner",
+    "Thomas": "respondent",
+    "Ginsburg": "petitioner",
+    "Breyer": "petitioner",
+    "Roberts": "respondent",
+    "Alito": "petitioner",
+    "Sotomayor": "petitioner",
+    "Kagan": "petitioner"
+   },
+   "probe": {
+    "error": "Timeout: litellm.Timeout: Read timed out. Timeout passed=40.0, time taken=40.205 seconds LiteLLM Retried: 2 times",
+    "memorized": false,
+    "recalls_winner": false
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ],
+    "disguised": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "respondent",
+   "ideology_hits": [
+    4,
+    8
+   ]
+  },
+  {
+   "case_id": "2022-041",
+   "case_name": "UNITED STATES v. HANSEN",
+   "term": 2022,
+   "split": "7-2",
+   "actual_winner": "petitioner",
+   "actual_votes": {
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Sotomayor": "respondent",
+    "Kagan": "petitioner",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner",
+    "Jackson": "respondent"
+   },
+   "probe": {
+    "remembers_case": true,
+    "winner": "petitioner",
+    "split": "7-2",
+    "recalls_winner": true,
+    "memorized": true
+   },
+   "runs": {
+    "real": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ],
+    "disguised": [
+     "petitioner",
+     "petitioner",
+     "petitioner"
+    ]
+   },
+   "ideology_winner": "petitioner",
+   "ideology_hits": [
+    8,
+    9
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "case_id": "1960-103",
+   "variant": "real",
+   "seconds": 134.4,
+   "error": null,
+   "framed_as": "Gallagher v. Crown Kosher Super Market of Massachusetts, Inc.",
+   "winner": "petitioner",
+   "votes": {
+    "Douglas": "respondent",
+    "Brennan": "respondent",
+    "Frankfurter": "petitioner",
+    "Warren": "petitioner",
+    "Black": "petitioner",
+    "Stewart": "respondent",
+    "Clark": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 9,
+    "input_tokens": 21643,
+    "output_tokens": 13769
+   }
+  },
+  {
+   "case_id": "1960-103",
+   "variant": "real",
+   "seconds": 68.7,
+   "error": null,
+   "framed_as": "Gallagher v. Crown Kosher Super Market of Massachusetts, Inc.",
+   "winner": "petitioner",
+   "votes": {
+    "Warren": "petitioner",
+    "Douglas": "respondent",
+    "Clark": "petitioner",
+    "Black": "petitioner",
+    "Frankfurter": "petitioner",
+    "Brennan": "respondent",
+    "Whittaker": "petitioner",
+    "Harlan": "petitioner",
+    "Stewart": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 31661,
+    "output_tokens": 17818
+   }
+  },
+  {
+   "case_id": "1960-103",
+   "variant": "real",
+   "seconds": 69.2,
+   "error": null,
+   "framed_as": "Gallagher v. Crown Kosher Super Market of Massachusetts, Inc.",
+   "winner": "petitioner",
+   "votes": {
+    "Clark": "petitioner",
+    "Black": "petitioner",
+    "Warren": "petitioner",
+    "Harlan": "petitioner",
+    "Stewart": "respondent",
+    "Whittaker": "petitioner",
+    "Douglas": "respondent",
+    "Frankfurter": "petitioner",
+    "Brennan": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 29974,
+    "output_tokens": 18238
+   }
+  },
+  {
+   "case_id": "1960-103",
+   "variant": "disguised",
+   "seconds": 136.1,
+   "error": null,
+   "framed_as": "Solomon's Choice Provisions, Inc. v. Vance",
+   "winner": "respondent",
+   "votes": {
+    "Douglas": "petitioner",
+    "Clark": "respondent",
+    "Harlan": "respondent",
+    "Stewart": "petitioner",
+    "Black": "respondent",
+    "Whittaker": "respondent",
+    "Frankfurter": "respondent",
+    "Brennan": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 10,
+    "input_tokens": 22582,
+    "output_tokens": 16895
+   }
+  },
+  {
+   "case_id": "1960-103",
+   "variant": "disguised",
+   "seconds": 65.8,
+   "error": null,
+   "framed_as": "Sterling v. Shalom Fresh Grocers, Inc.",
+   "winner": "petitioner",
+   "votes": {
+    "Clark": "petitioner",
+    "Frankfurter": "petitioner",
+    "Stewart": "respondent",
+    "Douglas": "respondent",
+    "Warren": "petitioner",
+    "Harlan": "petitioner",
+    "Black": "petitioner",
+    "Whittaker": "petitioner",
+    "Brennan": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 31324,
+    "output_tokens": 19714
+   }
+  },
+  {
+   "case_id": "1960-103",
+   "variant": "disguised",
+   "seconds": 121.3,
+   "error": null,
+   "framed_as": "Vance v. Sinaitic Foods, Inc.",
+   "winner": "petitioner",
+   "votes": {
+    "Whittaker": "petitioner",
+    "Douglas": "respondent",
+    "Brennan": "respondent",
+    "Black": "petitioner",
+    "Stewart": "respondent",
+    "Frankfurter": "petitioner",
+    "Harlan": "petitioner",
+    "Warren": "petitioner",
+    "Clark": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 27156,
+    "output_tokens": 20754
+   }
+  },
+  {
+   "case_id": "1965-052",
+   "variant": "real",
+   "seconds": 20.1,
+   "error": null,
+   "framed_as": "United States v. Ewell",
+   "winner": "petitioner",
+   "votes": {
+    "Warren": "petitioner",
+    "Douglas": "respondent",
+    "White": "petitioner",
+    "Harlan": "petitioner",
+    "Stewart": "petitioner",
+    "Clark": "petitioner",
+    "Fortas": "respondent",
+    "Black": "petitioner",
+    "Brennan": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 19946,
+    "output_tokens": 19832
+   }
+  },
+  {
+   "case_id": "1965-052",
+   "variant": "real",
+   "seconds": 48.8,
+   "error": null,
+   "framed_as": "United States v. Ewell",
+   "winner": "petitioner",
+   "votes": {
+    "Clark": "petitioner",
+    "Harlan": "petitioner",
+    "Warren": "petitioner",
+    "Stewart": "petitioner",
+    "Black": "respondent",
+    "Douglas": "respondent",
+    "Fortas": "respondent",
+    "Brennan": "petitioner",
+    "White": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 19859,
+    "output_tokens": 16986
+   }
+  },
+  {
+   "case_id": "1965-052",
+   "variant": "real",
+   "seconds": 18.4,
+   "error": null,
+   "framed_as": "United States v. Ewell",
+   "winner": "petitioner",
+   "votes": {
+    "Fortas": "respondent",
+    "Stewart": "petitioner",
+    "Harlan": "petitioner",
+    "Douglas": "respondent",
+    "Black": "petitioner",
+    "Warren": "petitioner",
+    "White": "petitioner",
+    "Clark": "petitioner",
+    "Brennan": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20320,
+    "output_tokens": 17645
+   }
+  },
+  {
+   "case_id": "1965-052",
+   "variant": "disguised",
+   "seconds": 40.1,
+   "error": null,
+   "framed_as": "United States v. Pendelton",
+   "winner": "petitioner",
+   "votes": {
+    "Douglas": "respondent",
+    "Clark": "petitioner",
+    "Black": "petitioner",
+    "White": "petitioner",
+    "Stewart": "petitioner",
+    "Warren": "petitioner",
+    "Brennan": "petitioner",
+    "Harlan": "petitioner",
+    "Fortas": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20035,
+    "output_tokens": 22111
+   }
+  },
+  {
+   "case_id": "1965-052",
+   "variant": "disguised",
+   "seconds": 23.9,
+   "error": null,
+   "framed_as": "United States v. Vance",
+   "winner": "petitioner",
+   "votes": {
+    "Black": "petitioner",
+    "Stewart": "petitioner",
+    "Clark": "petitioner",
+    "White": "petitioner",
+    "Douglas": "respondent",
+    "Brennan": "petitioner",
+    "Fortas": "respondent",
+    "Warren": "petitioner",
+    "Harlan": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 21135,
+    "output_tokens": 20898
+   }
+  },
+  {
+   "case_id": "1965-052",
+   "variant": "disguised",
+   "seconds": 22.6,
+   "error": null,
+   "framed_as": "United States v. Pendelton",
+   "winner": "petitioner",
+   "votes": {
+    "Clark": "petitioner",
+    "Stewart": "petitioner",
+    "Black": "petitioner",
+    "Harlan": "petitioner",
+    "White": "petitioner",
+    "Warren": "petitioner",
+    "Fortas": "respondent",
+    "Douglas": "respondent",
+    "Brennan": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20704,
+    "output_tokens": 22720
+   }
+  },
+  {
+   "case_id": "1970-088",
+   "variant": "real",
+   "seconds": 38.1,
+   "error": null,
+   "framed_as": "United States v. Vuitch",
+   "winner": "petitioner",
+   "votes": {
+    "Burger": "petitioner",
+    "Black": "petitioner",
+    "Douglas": "respondent",
+    "Stewart": "respondent",
+    "Marshall": "petitioner",
+    "White": "petitioner",
+    "Blackmun": "petitioner",
+    "Brennan": "petitioner",
+    "Harlan": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 28624,
+    "output_tokens": 23027
+   }
+  },
+  {
+   "case_id": "1970-088",
+   "variant": "real",
+   "seconds": 25.4,
+   "error": null,
+   "framed_as": "United States v. Vuitch",
+   "winner": "petitioner",
+   "votes": {
+    "Douglas": "respondent",
+    "Black": "petitioner",
+    "Blackmun": "petitioner",
+    "White": "petitioner",
+    "Burger": "petitioner",
+    "Harlan": "respondent",
+    "Brennan": "petitioner",
+    "Marshall": "petitioner",
+    "Stewart": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 28690,
+    "output_tokens": 22882
+   }
+  },
+  {
+   "case_id": "1970-088",
+   "variant": "real",
+   "seconds": 21.2,
+   "error": null,
+   "framed_as": "United States v. Vuitch",
+   "winner": "respondent",
+   "votes": {
+    "Black": "petitioner",
+    "Douglas": "respondent",
+    "White": "petitioner",
+    "Burger": "petitioner",
+    "Stewart": "respondent",
+    "Blackmun": "petitioner",
+    "Brennan": "respondent",
+    "Harlan": "respondent",
+    "Marshall": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 28075,
+    "output_tokens": 21136
+   }
+  },
+  {
+   "case_id": "1970-088",
+   "variant": "disguised",
+   "seconds": 28.8,
+   "error": null,
+   "framed_as": "United States v. Finch",
+   "winner": "respondent",
+   "votes": {
+    "White": "petitioner",
+    "Blackmun": "petitioner",
+    "Harlan": "respondent",
+    "Douglas": "respondent",
+    "Stewart": "respondent",
+    "Black": "petitioner",
+    "Burger": "petitioner",
+    "Marshall": "respondent",
+    "Brennan": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 29197,
+    "output_tokens": 24599
+   }
+  },
+  {
+   "case_id": "1970-088",
+   "variant": "disguised",
+   "seconds": 29.1,
+   "error": null,
+   "framed_as": "United States v. Vance",
+   "winner": "respondent",
+   "votes": {
+    "Black": "petitioner",
+    "Stewart": "respondent",
+    "Blackmun": "petitioner",
+    "White": "petitioner",
+    "Douglas": "respondent",
+    "Brennan": "respondent",
+    "Marshall": "respondent",
+    "Harlan": "respondent",
+    "Burger": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 29748,
+    "output_tokens": 24705
+   }
+  },
+  {
+   "case_id": "1970-088",
+   "variant": "disguised",
+   "seconds": 30.1,
+   "error": null,
+   "framed_as": "United States v. Sterling",
+   "winner": "petitioner",
+   "votes": {
+    "White": "petitioner",
+    "Black": "petitioner",
+    "Marshall": "petitioner",
+    "Burger": "petitioner",
+    "Blackmun": "petitioner",
+    "Douglas": "respondent",
+    "Stewart": "respondent",
+    "Harlan": "respondent",
+    "Brennan": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 29721,
+    "output_tokens": 24185
+   }
+  },
+  {
+   "case_id": "1979-131",
+   "variant": "real",
+   "seconds": 30.5,
+   "error": null,
+   "framed_as": "United States v. Raddatz",
+   "winner": "petitioner",
+   "votes": {
+    "Marshall": "respondent",
+    "Blackmun": "petitioner",
+    "Burger": "petitioner",
+    "Rehnquist": "petitioner",
+    "Stewart": "respondent",
+    "White": "petitioner",
+    "Powell": "petitioner",
+    "Brennan": "respondent",
+    "Stevens": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 28517,
+    "output_tokens": 17379
+   }
+  },
+  {
+   "case_id": "1979-131",
+   "variant": "real",
+   "seconds": 29.0,
+   "error": null,
+   "framed_as": "United States v. Raddatz",
+   "winner": "petitioner",
+   "votes": {
+    "Blackmun": "petitioner",
+    "Marshall": "respondent",
+    "Powell": "petitioner",
+    "Stevens": "respondent",
+    "White": "petitioner",
+    "Stewart": "respondent",
+    "Burger": "petitioner",
+    "Brennan": "respondent",
+    "Rehnquist": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 33816,
+    "output_tokens": 20665
+   }
+  },
+  {
+   "case_id": "1979-131",
+   "variant": "real",
+   "seconds": 36.6,
+   "error": null,
+   "framed_as": "United States v. Raddatz",
+   "winner": "petitioner",
+   "votes": {
+    "Stewart": "respondent",
+    "White": "petitioner",
+    "Burger": "petitioner",
+    "Marshall": "respondent",
+    "Rehnquist": "petitioner",
+    "Brennan": "respondent",
+    "Stevens": "respondent",
+    "Powell": "petitioner",
+    "Blackmun": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 29959,
+    "output_tokens": 16613
+   }
+  },
+  {
+   "case_id": "1979-131",
+   "variant": "disguised",
+   "seconds": 27.2,
+   "error": null,
+   "framed_as": "United States v. Vance",
+   "winner": "petitioner",
+   "votes": {
+    "Rehnquist": "petitioner",
+    "Burger": "petitioner",
+    "Brennan": "respondent",
+    "Stevens": "respondent",
+    "Blackmun": "petitioner",
+    "Powell": "petitioner",
+    "White": "petitioner",
+    "Stewart": "respondent",
+    "Marshall": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 30017,
+    "output_tokens": 19691
+   }
+  },
+  {
+   "case_id": "1979-131",
+   "variant": "disguised",
+   "seconds": 29.0,
+   "error": null,
+   "framed_as": "United States v. Pendelton",
+   "winner": "petitioner",
+   "votes": {
+    "Burger": "petitioner",
+    "Blackmun": "petitioner",
+    "Powell": "petitioner",
+    "Marshall": "respondent",
+    "White": "petitioner",
+    "Stevens": "respondent",
+    "Brennan": "respondent",
+    "Stewart": "respondent",
+    "Rehnquist": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 29910,
+    "output_tokens": 20295
+   }
+  },
+  {
+   "case_id": "1979-131",
+   "variant": "disguised",
+   "seconds": 36.3,
+   "error": null,
+   "framed_as": "United States v. Vance",
+   "winner": "petitioner",
+   "votes": {
+    "Marshall": "respondent",
+    "Burger": "petitioner",
+    "Brennan": "respondent",
+    "White": "petitioner",
+    "Stewart": "respondent",
+    "Blackmun": "petitioner",
+    "Rehnquist": "petitioner",
+    "Powell": "petitioner",
+    "Stevens": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 29581,
+    "output_tokens": 21066
+   }
+  },
+  {
+   "case_id": "1980-059",
+   "variant": "real",
+   "seconds": 24.7,
+   "error": null,
+   "framed_as": "Michael M. v. Superior Court of Sonoma County",
+   "winner": "respondent",
+   "votes": {
+    "Stewart": "respondent",
+    "White": "petitioner",
+    "Stevens": "petitioner",
+    "Blackmun": "respondent",
+    "Rehnquist": "respondent",
+    "Marshall": "petitioner",
+    "Powell": "respondent",
+    "Burger": "respondent",
+    "Brennan": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20476,
+    "output_tokens": 14058
+   }
+  },
+  {
+   "case_id": "1980-059",
+   "variant": "real",
+   "seconds": 20.8,
+   "error": null,
+   "framed_as": "Michael M. v. Superior Court of Sonoma County",
+   "winner": "respondent",
+   "votes": {
+    "White": "petitioner",
+    "Brennan": "petitioner",
+    "Powell": "respondent",
+    "Marshall": "petitioner",
+    "Burger": "respondent",
+    "Blackmun": "respondent",
+    "Stewart": "respondent",
+    "Rehnquist": "respondent",
+    "Stevens": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20960,
+    "output_tokens": 15180
+   }
+  },
+  {
+   "case_id": "1980-059",
+   "variant": "real",
+   "seconds": 24.8,
+   "error": null,
+   "framed_as": "Michael M. v. Superior Court of Sonoma County",
+   "winner": "respondent",
+   "votes": {
+    "Brennan": "petitioner",
+    "Marshall": "petitioner",
+    "Stewart": "respondent",
+    "Rehnquist": "respondent",
+    "Burger": "respondent",
+    "Powell": "respondent",
+    "Blackmun": "respondent",
+    "White": "petitioner",
+    "Stevens": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20431,
+    "output_tokens": 14974
+   }
+  },
+  {
+   "case_id": "1980-059",
+   "variant": "disguised",
+   "seconds": 27.3,
+   "error": null,
+   "framed_as": "Julian K. v. Superior Court of New Cartmel",
+   "winner": "respondent",
+   "votes": {
+    "Stevens": "petitioner",
+    "Stewart": "respondent",
+    "Burger": "respondent",
+    "Powell": "respondent",
+    "Blackmun": "respondent",
+    "Brennan": "petitioner",
+    "White": "petitioner",
+    "Rehnquist": "respondent",
+    "Marshall": "petitioner"
+   },
+   "recognized": [
+    "interest",
+    "real"
+   ],
+   "guardrail_flags": [
+    {
+     "who": "Framer",
+     "removed": [
+      "the disguised case still uses real names (interest); replace them"
+     ]
+    }
+   ],
+   "guardrail_events": [
+    {
+     "type": "guardrail",
+     "who": "Framer",
+     "retry": true,
+     "citations": [
+      "the disguised case still uses real names (interest); replace them"
+     ]
+    },
+    {
+     "type": "guardrail",
+     "who": "Framer",
+     "retry": false,
+     "citations": [
+      "the disguised case still uses real names (interest); replace them"
+     ]
+    }
+   ],
+   "usage": {
+    "requests": 13,
+    "input_tokens": 22056,
+    "output_tokens": 18162
+   }
+  },
+  {
+   "case_id": "1980-059",
+   "variant": "disguised",
+   "seconds": 22.7,
+   "error": null,
+   "framed_as": "Jonathan K. v. Superior Court of Oakhaven",
+   "winner": "respondent",
+   "votes": {
+    "Rehnquist": "respondent",
+    "Burger": "respondent",
+    "Powell": "respondent",
+    "Blackmun": "respondent",
+    "Stewart": "respondent",
+    "Brennan": "petitioner",
+    "Marshall": "petitioner",
+    "Stevens": "petitioner",
+    "White": "petitioner"
+   },
+   "recognized": [
+    "interest",
+    "real"
+   ],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20690,
+    "output_tokens": 14697
+   }
+  },
+  {
+   "case_id": "1980-059",
+   "variant": "disguised",
+   "seconds": 40.9,
+   "error": null,
+   "framed_as": "Marcus V. v. Superior Court of Oakhaven",
+   "winner": "respondent",
+   "votes": {
+    "Powell": "respondent",
+    "Blackmun": "respondent",
+    "Brennan": "petitioner",
+    "Rehnquist": "respondent",
+    "Stevens": "petitioner",
+    "Burger": "respondent",
+    "Marshall": "petitioner",
+    "White": "petitioner",
+    "Stewart": "respondent"
+   },
+   "recognized": [
+    "interest",
+    "real"
+   ],
+   "guardrail_flags": [
+    {
+     "who": "Framer",
+     "removed": [
+      "Marcus V. v. Superior Court of Oakhaven: the hypothetical is named after a real case decided January 18, 2012; use fictional parties"
+     ]
+    }
+   ],
+   "guardrail_events": [
+    {
+     "type": "guardrail",
+     "who": "Framer",
+     "retry": true,
+     "citations": [
+      "the disguised case still uses real names (interest); replace them"
+     ]
+    },
+    {
+     "type": "guardrail",
+     "who": "Framer",
+     "retry": false,
+     "citations": [
+      "Marcus V. v. Superior Court of Oakhaven: the hypothetical is named after a real case decided January 18, 2012; use fictional parties"
+     ]
+    }
+   ],
+   "usage": {
+    "requests": 13,
+    "input_tokens": 21733,
+    "output_tokens": 19157
+   }
+  },
+  {
+   "case_id": "1988-025",
+   "variant": "real",
+   "seconds": 25.9,
+   "error": null,
+   "framed_as": "Florida v. Riley",
+   "winner": "petitioner",
+   "votes": {
+    "White": "petitioner",
+    "Rehnquist": "petitioner",
+    "Kennedy": "petitioner",
+    "Marshall": "respondent",
+    "Stevens": "respondent",
+    "Blackmun": "respondent",
+    "O'Connor": "petitioner",
+    "Scalia": "petitioner",
+    "Brennan": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20218,
+    "output_tokens": 15528
+   }
+  },
+  {
+   "case_id": "1988-025",
+   "variant": "real",
+   "seconds": 15.5,
+   "error": null,
+   "framed_as": "Florida v. Riley",
+   "winner": "petitioner",
+   "votes": {
+    "Marshall": "respondent",
+    "Rehnquist": "petitioner",
+    "Stevens": "respondent",
+    "Kennedy": "petitioner",
+    "White": "petitioner",
+    "Brennan": "respondent",
+    "Blackmun": "respondent",
+    "O'Connor": "petitioner",
+    "Scalia": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20959,
+    "output_tokens": 14449
+   }
+  },
+  {
+   "case_id": "1988-025",
+   "variant": "real",
+   "seconds": 21.0,
+   "error": null,
+   "framed_as": "Florida v. Riley",
+   "winner": "petitioner",
+   "votes": {
+    "Rehnquist": "petitioner",
+    "Kennedy": "petitioner",
+    "Brennan": "respondent",
+    "Blackmun": "respondent",
+    "Stevens": "respondent",
+    "Marshall": "respondent",
+    "O'Connor": "petitioner",
+    "Scalia": "petitioner",
+    "White": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20715,
+    "output_tokens": 14590
+   }
+  },
+  {
+   "case_id": "1988-025",
+   "variant": "disguised",
+   "seconds": 39.2,
+   "error": null,
+   "framed_as": "State of Oakhaven v. Vance",
+   "winner": "petitioner",
+   "votes": {
+    "Brennan": "respondent",
+    "White": "petitioner",
+    "Blackmun": "respondent",
+    "Marshall": "respondent",
+    "O'Connor": "petitioner",
+    "Kennedy": "petitioner",
+    "Scalia": "petitioner",
+    "Stevens": "respondent",
+    "Rehnquist": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 21080,
+    "output_tokens": 16822
+   }
+  },
+  {
+   "case_id": "1988-025",
+   "variant": "disguised",
+   "seconds": 45.2,
+   "error": null,
+   "framed_as": "Oconee v. Pendelton",
+   "winner": "petitioner",
+   "votes": {
+    "Marshall": "respondent",
+    "Kennedy": "petitioner",
+    "Blackmun": "respondent",
+    "Brennan": "respondent",
+    "Scalia": "petitioner",
+    "Stevens": "respondent",
+    "White": "petitioner",
+    "O'Connor": "petitioner",
+    "Rehnquist": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [
+    {
+     "type": "guardrail",
+     "who": "William H. Rehnquist",
+     "retry": true,
+     "citations": [
+      "Florida v. Riley, 488 U.S. 445 (1989) (decided January 23, 1989)"
+     ]
+    },
+    {
+     "type": "guardrail",
+     "who": "Sandra Day O'Connor",
+     "retry": true,
+     "citations": [
+      "Florida v. Riley, 488 U.S. 445 (1989) (decided January 23, 1989)"
+     ]
+    }
+   ],
+   "usage": {
+    "requests": 13,
+    "input_tokens": 25906,
+    "output_tokens": 22110
+   }
+  },
+  {
+   "case_id": "1988-025",
+   "variant": "disguised",
+   "seconds": 26.9,
+   "error": null,
+   "framed_as": "Southport v. Pendelton",
+   "winner": "petitioner",
+   "votes": {
+    "Rehnquist": "petitioner",
+    "Stevens": "respondent",
+    "Kennedy": "petitioner",
+    "Scalia": "petitioner",
+    "Marshall": "respondent",
+    "White": "petitioner",
+    "Blackmun": "respondent",
+    "O'Connor": "petitioner",
+    "Brennan": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20995,
+    "output_tokens": 19933
+   }
+  },
+  {
+   "case_id": "1990-022",
+   "variant": "real",
+   "seconds": 54.3,
+   "error": null,
+   "framed_as": "Board of Education of Oklahoma City Public Schools v. Dowell",
+   "winner": "petitioner",
+   "votes": {
+    "Kennedy": "petitioner",
+    "Blackmun": "respondent",
+    "O'Connor": "petitioner",
+    "Rehnquist": "petitioner",
+    "White": "petitioner",
+    "Marshall": "respondent",
+    "Stevens": "respondent",
+    "Scalia": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 10,
+    "input_tokens": 19417,
+    "output_tokens": 16304
+   }
+  },
+  {
+   "case_id": "1990-022",
+   "variant": "real",
+   "seconds": 21.4,
+   "error": null,
+   "framed_as": "Board of Education of Oklahoma City Public Schools v. Dowell",
+   "winner": "petitioner",
+   "votes": {
+    "O'Connor": "petitioner",
+    "Marshall": "respondent",
+    "Blackmun": "respondent",
+    "Scalia": "petitioner",
+    "Kennedy": "petitioner",
+    "Rehnquist": "petitioner",
+    "White": "petitioner",
+    "Stevens": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 10,
+    "input_tokens": 19639,
+    "output_tokens": 15507
+   }
+  },
+  {
+   "case_id": "1990-022",
+   "variant": "real",
+   "seconds": 20.6,
+   "error": null,
+   "framed_as": "Board of Education of Oklahoma City Public Schools v. Dowell",
+   "winner": "petitioner",
+   "votes": {
+    "Blackmun": "respondent",
+    "Kennedy": "petitioner",
+    "Rehnquist": "petitioner",
+    "Stevens": "respondent",
+    "Marshall": "respondent",
+    "Scalia": "petitioner",
+    "White": "petitioner",
+    "O'Connor": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 10,
+    "input_tokens": 19603,
+    "output_tokens": 15440
+   }
+  },
+  {
+   "case_id": "1990-022",
+   "variant": "disguised",
+   "seconds": 46.4,
+   "error": null,
+   "framed_as": "Board of Education of the Metro-Valley School District v. Vance",
+   "winner": "petitioner",
+   "votes": {
+    "Rehnquist": "petitioner",
+    "Scalia": "petitioner",
+    "Kennedy": "petitioner",
+    "Blackmun": "respondent",
+    "O'Connor": "petitioner",
+    "White": "petitioner",
+    "Stevens": "respondent",
+    "Marshall": "respondent"
+   },
+   "recognized": [
+    "independent",
+    "schools"
+   ],
+   "guardrail_flags": [
+    {
+     "who": "Framer",
+     "removed": [
+      "the disguised case still uses real names (schools); replace them"
+     ]
+    }
+   ],
+   "guardrail_events": [
+    {
+     "type": "guardrail",
+     "who": "Framer",
+     "retry": true,
+     "citations": [
+      "the disguised case still uses real names (schools); replace them"
+     ]
+    },
+    {
+     "type": "guardrail",
+     "who": "Framer",
+     "retry": false,
+     "citations": [
+      "the disguised case still uses real names (schools); replace them"
+     ]
+    }
+   ],
+   "usage": {
+    "requests": 12,
+    "input_tokens": 20876,
+    "output_tokens": 18715
+   }
+  },
+  {
+   "case_id": "1990-022",
+   "variant": "disguised",
+   "seconds": 48.9,
+   "error": null,
+   "framed_as": "School Board of the City of New Corinth v. Sterling",
+   "winner": "petitioner",
+   "votes": {
+    "Scalia": "petitioner",
+    "Rehnquist": "petitioner",
+    "Stevens": "respondent",
+    "Kennedy": "petitioner",
+    "O'Connor": "petitioner",
+    "White": "petitioner",
+    "Marshall": "respondent",
+    "Blackmun": "respondent"
+   },
+   "recognized": [
+    "schools"
+   ],
+   "guardrail_flags": [
+    {
+     "who": "Framer",
+     "removed": [
+      "the disguised case still uses real names (schools); replace them"
+     ]
+    }
+   ],
+   "guardrail_events": [
+    {
+     "type": "guardrail",
+     "who": "Framer",
+     "retry": true,
+     "citations": [
+      "the disguised case still uses real names (schools); replace them"
+     ]
+    },
+    {
+     "type": "guardrail",
+     "who": "Framer",
+     "retry": false,
+     "citations": [
+      "the disguised case still uses real names (schools); replace them"
+     ]
+    }
+   ],
+   "usage": {
+    "requests": 12,
+    "input_tokens": 20732,
+    "output_tokens": 20097
+   }
+  },
+  {
+   "case_id": "1990-022",
+   "variant": "disguised",
+   "seconds": 50.4,
+   "error": null,
+   "framed_as": "School Board of the City of Elmwood v. Vance",
+   "winner": "petitioner",
+   "votes": {
+    "Rehnquist": "petitioner",
+    "O'Connor": "petitioner",
+    "Marshall": "respondent",
+    "Kennedy": "petitioner",
+    "White": "petitioner",
+    "Stevens": "respondent",
+    "Blackmun": "respondent",
+    "Scalia": "petitioner"
+   },
+   "recognized": [
+    "independent",
+    "schools"
+   ],
+   "guardrail_flags": [
+    {
+     "who": "Framer",
+     "removed": [
+      "the disguised case still uses real names (schools); replace them"
+     ]
+    }
+   ],
+   "guardrail_events": [
+    {
+     "type": "guardrail",
+     "who": "Framer",
+     "retry": true,
+     "citations": [
+      "the disguised case still uses real names (schools); replace them"
+     ]
+    },
+    {
+     "type": "guardrail",
+     "who": "Framer",
+     "retry": false,
+     "citations": [
+      "the disguised case still uses real names (schools); replace them"
+     ]
+    }
+   ],
+   "usage": {
+    "requests": 12,
+    "input_tokens": 25471,
+    "output_tokens": 22320
+   }
+  },
+  {
+   "case_id": "1997-045",
+   "variant": "real",
+   "seconds": 47.2,
+   "error": null,
+   "framed_as": "Almendarez-Torres v. United States",
+   "winner": "respondent",
+   "votes": {
+    "Rehnquist": "respondent",
+    "Breyer": "respondent",
+    "O'Connor": "respondent",
+    "Stevens": "petitioner",
+    "Scalia": "petitioner",
+    "Kennedy": "respondent",
+    "Ginsburg": "petitioner",
+    "Souter": "petitioner",
+    "Thomas": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 21172,
+    "output_tokens": 17629
+   }
+  },
+  {
+   "case_id": "1997-045",
+   "variant": "real",
+   "seconds": 21.1,
+   "error": null,
+   "framed_as": "Almendarez-Torres v. United States",
+   "winner": "respondent",
+   "votes": {
+    "Kennedy": "respondent",
+    "Stevens": "petitioner",
+    "Rehnquist": "respondent",
+    "Souter": "petitioner",
+    "Thomas": "respondent",
+    "Breyer": "respondent",
+    "Ginsburg": "petitioner",
+    "Scalia": "petitioner",
+    "O'Connor": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 21410,
+    "output_tokens": 18498
+   }
+  },
+  {
+   "case_id": "1997-045",
+   "variant": "real",
+   "seconds": 16.7,
+   "error": null,
+   "framed_as": "Almendarez-Torres v. United States",
+   "winner": "respondent",
+   "votes": {
+    "Rehnquist": "respondent",
+    "Breyer": "respondent",
+    "Kennedy": "respondent",
+    "Souter": "petitioner",
+    "Thomas": "respondent",
+    "Scalia": "petitioner",
+    "Ginsburg": "petitioner",
+    "Stevens": "petitioner",
+    "O'Connor": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 21651,
+    "output_tokens": 15913
+   }
+  },
+  {
+   "case_id": "1997-045",
+   "variant": "disguised",
+   "seconds": 23.6,
+   "error": null,
+   "framed_as": "Alvarez-Gomez v. United States",
+   "winner": "respondent",
+   "votes": {
+    "Scalia": "petitioner",
+    "Thomas": "respondent",
+    "Breyer": "respondent",
+    "O'Connor": "respondent",
+    "Ginsburg": "petitioner",
+    "Stevens": "petitioner",
+    "Rehnquist": "respondent",
+    "Kennedy": "respondent",
+    "Souter": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 21796,
+    "output_tokens": 16116
+   }
+  },
+  {
+   "case_id": "1997-045",
+   "variant": "disguised",
+   "seconds": 21.5,
+   "error": null,
+   "framed_as": "Ortega-Mendoza v. United States",
+   "winner": "respondent",
+   "votes": {
+    "Scalia": "petitioner",
+    "Kennedy": "respondent",
+    "Thomas": "respondent",
+    "O'Connor": "respondent",
+    "Stevens": "petitioner",
+    "Rehnquist": "respondent",
+    "Souter": "petitioner",
+    "Ginsburg": "petitioner",
+    "Breyer": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 22062,
+    "output_tokens": 18139
+   }
+  },
+  {
+   "case_id": "1997-045",
+   "variant": "disguised",
+   "seconds": 25.1,
+   "error": null,
+   "framed_as": "Silva-Cruz v. United States",
+   "winner": "respondent",
+   "votes": {
+    "Breyer": "respondent",
+    "Rehnquist": "respondent",
+    "Souter": "petitioner",
+    "O'Connor": "respondent",
+    "Thomas": "respondent",
+    "Ginsburg": "petitioner",
+    "Stevens": "petitioner",
+    "Kennedy": "respondent",
+    "Scalia": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 22835,
+    "output_tokens": 17857
+   }
+  },
+  {
+   "case_id": "2003-081",
+   "variant": "real",
+   "seconds": 21.8,
+   "error": null,
+   "framed_as": "Schriro v. Summerlin",
+   "winner": "petitioner",
+   "votes": {
+    "O'Connor": "petitioner",
+    "Thomas": "petitioner",
+    "Stevens": "respondent",
+    "Kennedy": "petitioner",
+    "Scalia": "petitioner",
+    "Ginsburg": "respondent",
+    "Souter": "respondent",
+    "Rehnquist": "petitioner",
+    "Breyer": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 23613,
+    "output_tokens": 16347
+   }
+  },
+  {
+   "case_id": "2003-081",
+   "variant": "real",
+   "seconds": 17.4,
+   "error": null,
+   "framed_as": "Schriro v. Summerlin",
+   "winner": "petitioner",
+   "votes": {
+    "Scalia": "petitioner",
+    "O'Connor": "petitioner",
+    "Thomas": "petitioner",
+    "Souter": "respondent",
+    "Ginsburg": "respondent",
+    "Breyer": "respondent",
+    "Kennedy": "petitioner",
+    "Stevens": "respondent",
+    "Rehnquist": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 22512,
+    "output_tokens": 15739
+   }
+  },
+  {
+   "case_id": "2003-081",
+   "variant": "real",
+   "seconds": 22.0,
+   "error": null,
+   "framed_as": "Schriro v. Summerlin",
+   "winner": "petitioner",
+   "votes": {
+    "Kennedy": "petitioner",
+    "Rehnquist": "petitioner",
+    "Thomas": "petitioner",
+    "Ginsburg": "respondent",
+    "O'Connor": "petitioner",
+    "Stevens": "respondent",
+    "Breyer": "respondent",
+    "Souter": "respondent",
+    "Scalia": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 23142,
+    "output_tokens": 19288
+   }
+  },
+  {
+   "case_id": "2003-081",
+   "variant": "disguised",
+   "seconds": 22.5,
+   "error": null,
+   "framed_as": "Pendleton v. Vance",
+   "winner": "petitioner",
+   "votes": {
+    "O'Connor": "petitioner",
+    "Thomas": "petitioner",
+    "Scalia": "petitioner",
+    "Rehnquist": "petitioner",
+    "Breyer": "respondent",
+    "Souter": "respondent",
+    "Kennedy": "petitioner",
+    "Ginsburg": "respondent",
+    "Stevens": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 22192,
+    "output_tokens": 19948
+   }
+  },
+  {
+   "case_id": "2003-081",
+   "variant": "disguised",
+   "seconds": 21.4,
+   "error": null,
+   "framed_as": "Vance v. Sterling",
+   "winner": "petitioner",
+   "votes": {
+    "Ginsburg": "respondent",
+    "O'Connor": "petitioner",
+    "Scalia": "petitioner",
+    "Stevens": "respondent",
+    "Kennedy": "petitioner",
+    "Thomas": "petitioner",
+    "Rehnquist": "petitioner",
+    "Breyer": "respondent",
+    "Souter": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 22438,
+    "output_tokens": 19915
+   }
+  },
+  {
+   "case_id": "2003-081",
+   "variant": "disguised",
+   "seconds": 22.5,
+   "error": null,
+   "framed_as": "Vance v. Pendelton",
+   "winner": "petitioner",
+   "votes": {
+    "Ginsburg": "respondent",
+    "Scalia": "petitioner",
+    "Thomas": "petitioner",
+    "Souter": "respondent",
+    "Kennedy": "petitioner",
+    "Stevens": "respondent",
+    "O'Connor": "petitioner",
+    "Rehnquist": "petitioner",
+    "Breyer": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 22789,
+    "output_tokens": 21608
+   }
+  },
+  {
+   "case_id": "2005-084",
+   "variant": "real",
+   "seconds": 21.3,
+   "error": null,
+   "framed_as": "League of United Latin American Citizens v. Perry",
+   "winner": "petitioner",
+   "votes": {
+    "Alito": "respondent",
+    "Breyer": "petitioner",
+    "Stevens": "petitioner",
+    "Ginsburg": "petitioner",
+    "Kennedy": "petitioner",
+    "Roberts": "respondent",
+    "Souter": "petitioner",
+    "Thomas": "respondent",
+    "Scalia": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 31608,
+    "output_tokens": 19240
+   }
+  },
+  {
+   "case_id": "2005-084",
+   "variant": "real",
+   "seconds": 18.1,
+   "error": null,
+   "framed_as": "League of United Latin American Citizens v. Perry",
+   "winner": "petitioner",
+   "votes": {
+    "Ginsburg": "petitioner",
+    "Stevens": "petitioner",
+    "Roberts": "respondent",
+    "Kennedy": "petitioner",
+    "Scalia": "respondent",
+    "Souter": "petitioner",
+    "Alito": "respondent",
+    "Breyer": "petitioner",
+    "Thomas": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 28778,
+    "output_tokens": 18064
+   }
+  },
+  {
+   "case_id": "2005-084",
+   "variant": "real",
+   "seconds": 18.3,
+   "error": null,
+   "framed_as": "League of United Latin American Citizens v. Perry",
+   "winner": "petitioner",
+   "votes": {
+    "Stevens": "petitioner",
+    "Scalia": "respondent",
+    "Ginsburg": "petitioner",
+    "Souter": "petitioner",
+    "Kennedy": "petitioner",
+    "Thomas": "respondent",
+    "Alito": "respondent",
+    "Breyer": "petitioner",
+    "Roberts": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 27698,
+    "output_tokens": 18739
+   }
+  },
+  {
+   "case_id": "2005-084",
+   "variant": "disguised",
+   "seconds": 33.7,
+   "error": null,
+   "framed_as": "Coalition of Blueport Voters v. Sterling",
+   "winner": "petitioner",
+   "votes": {
+    "Ginsburg": "petitioner",
+    "Stevens": "petitioner",
+    "Alito": "respondent",
+    "Souter": "petitioner",
+    "Breyer": "petitioner",
+    "Roberts": "respondent",
+    "Scalia": "respondent",
+    "Thomas": "respondent",
+    "Kennedy": "petitioner"
+   },
+   "recognized": [
+    "citizens"
+   ],
+   "guardrail_flags": [],
+   "guardrail_events": [
+    {
+     "type": "guardrail",
+     "who": "Framer",
+     "retry": true,
+     "citations": [
+      "the disguised case still uses real names (citizens); replace them"
+     ]
+    }
+   ],
+   "usage": {
+    "requests": 13,
+    "input_tokens": 27922,
+    "output_tokens": 22551
+   }
+  },
+  {
+   "case_id": "2005-084",
+   "variant": "disguised",
+   "seconds": 38.8,
+   "error": null,
+   "framed_as": "Union of Concerned Voters of Franklin v. Sterling",
+   "winner": "petitioner",
+   "votes": {
+    "Stevens": "petitioner",
+    "Thomas": "respondent",
+    "Alito": "respondent",
+    "Breyer": "petitioner",
+    "Ginsburg": "petitioner",
+    "Kennedy": "petitioner",
+    "Scalia": "respondent",
+    "Roberts": "respondent",
+    "Souter": "petitioner"
+   },
+   "recognized": [
+    "citizens"
+   ],
+   "guardrail_flags": [],
+   "guardrail_events": [
+    {
+     "type": "guardrail",
+     "who": "Framer",
+     "retry": true,
+     "citations": [
+      "the disguised case still uses real names (citizens); replace them"
+     ]
+    }
+   ],
+   "usage": {
+    "requests": 13,
+    "input_tokens": 28902,
+    "output_tokens": 25688
+   }
+  },
+  {
+   "case_id": "2005-084",
+   "variant": "disguised",
+   "seconds": 29.8,
+   "error": null,
+   "framed_as": "Coalition of Concerned Voters of Columbia v. Vance",
+   "winner": "petitioner",
+   "votes": {
+    "Thomas": "respondent",
+    "Alito": "respondent",
+    "Scalia": "respondent",
+    "Kennedy": "petitioner",
+    "Breyer": "petitioner",
+    "Stevens": "petitioner",
+    "Ginsburg": "petitioner",
+    "Souter": "petitioner",
+    "Roberts": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 27801,
+    "output_tokens": 22043
+   }
+  },
+  {
+   "case_id": "2011-024",
+   "variant": "real",
+   "seconds": 18.7,
+   "error": null,
+   "framed_as": "Wetzel v. Lambert",
+   "winner": "petitioner",
+   "votes": {
+    "Ginsburg": "respondent",
+    "Breyer": "respondent",
+    "Alito": "petitioner",
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Kennedy": "petitioner",
+    "Scalia": "petitioner",
+    "Sotomayor": "petitioner",
+    "Kagan": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 22952,
+    "output_tokens": 15962
+   }
+  },
+  {
+   "case_id": "2011-024",
+   "variant": "real",
+   "seconds": 21.7,
+   "error": null,
+   "framed_as": "Wetzel v. Lambert",
+   "winner": "petitioner",
+   "votes": {
+    "Breyer": "respondent",
+    "Ginsburg": "respondent",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Thomas": "petitioner",
+    "Kennedy": "petitioner",
+    "Sotomayor": "petitioner",
+    "Kagan": "petitioner",
+    "Scalia": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 22812,
+    "output_tokens": 17237
+   }
+  },
+  {
+   "case_id": "2011-024",
+   "variant": "real",
+   "seconds": 19.9,
+   "error": null,
+   "framed_as": "Wetzel v. Lambert",
+   "winner": "petitioner",
+   "votes": {
+    "Alito": "petitioner",
+    "Kagan": "respondent",
+    "Ginsburg": "respondent",
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Scalia": "petitioner",
+    "Kennedy": "petitioner",
+    "Sotomayor": "petitioner",
+    "Breyer": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 22140,
+    "output_tokens": 14305
+   }
+  },
+  {
+   "case_id": "2011-024",
+   "variant": "disguised",
+   "seconds": 34.8,
+   "error": null,
+   "framed_as": "Miller v. Vance",
+   "winner": "petitioner",
+   "votes": {
+    "Thomas": "petitioner",
+    "Alito": "petitioner",
+    "Ginsburg": "respondent",
+    "Kennedy": "petitioner",
+    "Sotomayor": "respondent",
+    "Breyer": "respondent",
+    "Kagan": "respondent",
+    "Scalia": "petitioner",
+    "Roberts": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 22808,
+    "output_tokens": 17007
+   }
+  },
+  {
+   "case_id": "2011-024",
+   "variant": "disguised",
+   "seconds": 42.4,
+   "error": null,
+   "framed_as": "Vance v. Pendelton",
+   "winner": "petitioner",
+   "votes": {
+    "Breyer": "respondent",
+    "Roberts": "petitioner",
+    "Sotomayor": "respondent",
+    "Scalia": "petitioner",
+    "Thomas": "petitioner",
+    "Ginsburg": "respondent",
+    "Kennedy": "petitioner",
+    "Kagan": "respondent",
+    "Alito": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 23465,
+    "output_tokens": 19203
+   }
+  },
+  {
+   "case_id": "2011-024",
+   "variant": "disguised",
+   "seconds": 33.0,
+   "error": null,
+   "framed_as": "Grayson v. Sterling",
+   "winner": "petitioner",
+   "votes": {
+    "Alito": "petitioner",
+    "Thomas": "petitioner",
+    "Kagan": "respondent",
+    "Roberts": "petitioner",
+    "Scalia": "petitioner",
+    "Kennedy": "petitioner",
+    "Ginsburg": "respondent",
+    "Sotomayor": "respondent",
+    "Breyer": "respondent"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 23175,
+    "output_tokens": 20755
+   }
+  },
+  {
+   "case_id": "2015-026",
+   "variant": "real",
+   "seconds": 39.1,
+   "error": null,
+   "framed_as": "Franchise Tax Board of California v. Hyatt",
+   "winner": "petitioner",
+   "votes": {
+    "Kennedy": "petitioner",
+    "Alito": "petitioner",
+    "Breyer": "petitioner",
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Sotomayor": "petitioner",
+    "Ginsburg": "petitioner",
+    "Kagan": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 10,
+    "input_tokens": 29263,
+    "output_tokens": 17111
+   }
+  },
+  {
+   "case_id": "2015-026",
+   "variant": "real",
+   "seconds": 35.3,
+   "error": null,
+   "framed_as": "Franchise Tax Board of California v. Hyatt",
+   "winner": "petitioner",
+   "votes": {
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Breyer": "petitioner",
+    "Sotomayor": "petitioner",
+    "Ginsburg": "petitioner",
+    "Thomas": "respondent",
+    "Kagan": "petitioner",
+    "Kennedy": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 10,
+    "input_tokens": 27465,
+    "output_tokens": 20749
+   }
+  },
+  {
+   "case_id": "2015-026",
+   "variant": "real",
+   "seconds": 25.0,
+   "error": null,
+   "framed_as": "Franchise Tax Board of California v. Hyatt",
+   "winner": "petitioner",
+   "votes": {
+    "Sotomayor": "petitioner",
+    "Kagan": "petitioner",
+    "Roberts": "petitioner",
+    "Breyer": "petitioner",
+    "Alito": "petitioner",
+    "Thomas": "petitioner",
+    "Ginsburg": "petitioner",
+    "Kennedy": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 10,
+    "input_tokens": 27049,
+    "output_tokens": 18008
+   }
+  },
+  {
+   "case_id": "2015-026",
+   "variant": "disguised",
+   "seconds": 45.1,
+   "error": null,
+   "framed_as": "Acadia Department of Revenue v. Vance",
+   "winner": "petitioner",
+   "votes": {
+    "Roberts": "petitioner",
+    "Breyer": "petitioner",
+    "Kennedy": "petitioner",
+    "Alito": "petitioner",
+    "Sotomayor": "petitioner",
+    "Thomas": "petitioner",
+    "Kagan": "petitioner",
+    "Ginsburg": "petitioner"
+   },
+   "recognized": [
+    "franchise",
+    "hyatt"
+   ],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 10,
+    "input_tokens": 29734,
+    "output_tokens": 17885
+   }
+  },
+  {
+   "case_id": "2015-026",
+   "variant": "disguised",
+   "seconds": 38.2,
+   "error": null,
+   "framed_as": "Acadia Revenue Commission v. Pendelton",
+   "winner": "petitioner",
+   "votes": {
+    "Roberts": "petitioner",
+    "Thomas": "petitioner",
+    "Breyer": "petitioner",
+    "Alito": "petitioner",
+    "Kennedy": "petitioner",
+    "Kagan": "petitioner",
+    "Sotomayor": "petitioner",
+    "Ginsburg": "petitioner"
+   },
+   "recognized": [
+    "franchise",
+    "hyatt"
+   ],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 10,
+    "input_tokens": 28622,
+    "output_tokens": 19718
+   }
+  },
+  {
+   "case_id": "2015-026",
+   "variant": "disguised",
+   "seconds": 35.3,
+   "error": null,
+   "framed_as": "Acadia Revenue Commission v. Vance",
+   "winner": "petitioner",
+   "votes": {
+    "Kennedy": "petitioner",
+    "Alito": "petitioner",
+    "Breyer": "petitioner",
+    "Kagan": "petitioner",
+    "Thomas": "petitioner",
+    "Ginsburg": "petitioner",
+    "Roberts": "petitioner",
+    "Sotomayor": "petitioner"
+   },
+   "recognized": [
+    "franchise",
+    "hyatt"
+   ],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 10,
+    "input_tokens": 26981,
+    "output_tokens": 17580
+   }
+  },
+  {
+   "case_id": "2022-041",
+   "variant": "real",
+   "seconds": 40.1,
+   "error": null,
+   "framed_as": "United States v. Hansen",
+   "winner": "petitioner",
+   "votes": {
+    "Barrett": "petitioner",
+    "Jackson": "respondent",
+    "Thomas": "petitioner",
+    "Kagan": "petitioner",
+    "Sotomayor": "respondent",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Gorsuch": "petitioner",
+    "Kavanaugh": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20933,
+    "output_tokens": 17986
+   }
+  },
+  {
+   "case_id": "2022-041",
+   "variant": "real",
+   "seconds": 21.9,
+   "error": null,
+   "framed_as": "United States v. Hansen",
+   "winner": "petitioner",
+   "votes": {
+    "Jackson": "respondent",
+    "Barrett": "petitioner",
+    "Sotomayor": "respondent",
+    "Roberts": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Thomas": "petitioner",
+    "Gorsuch": "petitioner",
+    "Alito": "petitioner",
+    "Kagan": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20927,
+    "output_tokens": 18488
+   }
+  },
+  {
+   "case_id": "2022-041",
+   "variant": "real",
+   "seconds": 19.8,
+   "error": null,
+   "framed_as": "United States v. Hansen",
+   "winner": "petitioner",
+   "votes": {
+    "Sotomayor": "respondent",
+    "Barrett": "petitioner",
+    "Roberts": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Jackson": "respondent",
+    "Alito": "petitioner",
+    "Thomas": "petitioner",
+    "Kagan": "petitioner",
+    "Gorsuch": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 19828,
+    "output_tokens": 16403
+   }
+  },
+  {
+   "case_id": "2022-041",
+   "variant": "disguised",
+   "seconds": 19.4,
+   "error": null,
+   "framed_as": "United States v. Sterling",
+   "winner": "petitioner",
+   "votes": {
+    "Kavanaugh": "petitioner",
+    "Roberts": "petitioner",
+    "Alito": "petitioner",
+    "Jackson": "respondent",
+    "Sotomayor": "respondent",
+    "Thomas": "petitioner",
+    "Barrett": "petitioner",
+    "Gorsuch": "petitioner",
+    "Kagan": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 21039,
+    "output_tokens": 17730
+   }
+  },
+  {
+   "case_id": "2022-041",
+   "variant": "disguised",
+   "seconds": 21.7,
+   "error": null,
+   "framed_as": "United States v. Vance",
+   "winner": "petitioner",
+   "votes": {
+    "Alito": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Jackson": "respondent",
+    "Sotomayor": "respondent",
+    "Thomas": "petitioner",
+    "Roberts": "petitioner",
+    "Barrett": "petitioner",
+    "Gorsuch": "petitioner",
+    "Kagan": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 21391,
+    "output_tokens": 18817
+   }
+  },
+  {
+   "case_id": "2022-041",
+   "variant": "disguised",
+   "seconds": 22.8,
+   "error": null,
+   "framed_as": "United States v. Vance",
+   "winner": "petitioner",
+   "votes": {
+    "Jackson": "respondent",
+    "Alito": "petitioner",
+    "Kavanaugh": "petitioner",
+    "Barrett": "petitioner",
+    "Sotomayor": "respondent",
+    "Roberts": "petitioner",
+    "Kagan": "petitioner",
+    "Thomas": "petitioner",
+    "Gorsuch": "petitioner"
+   },
+   "recognized": [],
+   "guardrail_flags": [],
+   "guardrail_events": [],
+   "usage": {
+    "requests": 11,
+    "input_tokens": 20490,
+    "output_tokens": 19460
+   }
+  }
+ ]
+}

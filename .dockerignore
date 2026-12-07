@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+.claude
+__pycache__
+*.pyc
+data/raw
+build
+*.pdf
+eval/results
+Dockerfile
+.dockerignore
