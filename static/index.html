@@ -117,6 +117,17 @@ label.field { display: block; font-weight: 600; font-size: 13px; color: var(--mu
 .cites { font: 12.5px var(--serif); color: var(--muted); margin-top: 8px; }
 .log { font-size: 13px; color: var(--muted); }
 .log div { padding: 2px 0; }
+.progress { position: sticky; top: 0; z-index: 5; align-self: start; background: var(--bg); padding: 10px 0 8px; }
+.ptrack { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.ptrack i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width .35s ease-out; }
+.progress.fail .ptrack i { background: var(--warn); }
+.plabel { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.progress.fail .plabel { color: var(--warn); }
+.pending { color: var(--muted); font-style: italic; margin: 4px 0 0; }
+.skel { height: 12px; border-radius: 6px; background: var(--line); margin: 12px 0 0; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+.hrow .head.wait svg { color: var(--muted); opacity: .3; }
+.hrow .head.p svg { color: var(--pet); } .hrow .head.r svg { color: var(--res); }
 .err { color: var(--warn); background: var(--warn-bg); padding: 10px 12px; border-radius: 8px; }
 @media (max-width: 760px) {
   .args, .opinions { grid-template-columns: 1fr; }
@@ -171,8 +182,12 @@ label.field { display: block; font-weight: 600; font-size: 13px; color: var(--mu
     <p class="status" id="status"></p>
   </section>
 
-  <!-- The verdict and what really happened sit first; they stay hidden until the votes are in, so while
-       the Court deliberates the memo and the bench lead. -->
+  <section class="progress hidden" id="progress" aria-live="polite">
+    <div class="ptrack" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="pfill"></i></div>
+    <div class="plabel"><span id="pstep"></span><span id="ppct"></span></div>
+  </section>
+  <!-- Every section appears as a placeholder when a run starts, in its final place, and fills in as its
+       part of the pipeline finishes: verdict, what really happened, memo, bench, opinions. -->
   <section class="panel hidden" id="tally-panel"></section>
   <section class="panel hidden" id="actual-panel"></section>
   <section class="panel hidden" id="framed-panel"></section>
@@ -276,9 +291,58 @@ function benchSpec() {
   return { natural_court: v };
 }
 
+// Progress: each stage moves the bar to a floor; while waiting, it creeps toward the next stage's
+// ceiling, so it never sits still and never runs ahead of the work.
+let P = {};
+function prog(floor, ceil, label) {
+  P.floor = Math.max(P.floor, floor); P.ceil = Math.max(ceil, P.floor);
+  if (label) $("pstep").textContent = label;
+}
+function tick() {
+  P.cur = Math.max(P.floor, P.cur + (P.ceil - P.cur) * 0.03);
+  $("pfill").style.width = P.cur.toFixed(1) + "%"; $("ppct").textContent = Math.round(P.cur) + "%";
+  $("pfill").parentElement.setAttribute("aria-valuenow", Math.round(P.cur));
+}
+function finish(ok, label) {
+  clearInterval(P.timer);
+  if (ok) P.cur = P.floor = 100;
+  tick(); $("pstep").textContent = label;
+  $("progress").classList.toggle("fail", !ok);
+}
+const SKEL = w => `<div class="skel" style="width:${w}%"></div>`;
+function opPlaceholder(kind) {
+  return `<article class="panel" id="op-${kind}"><div class="kicker">${kind === "majority" ? "Opinion of the Court" : "Dissent"}</div>
+    <p class="pending">Written once the votes are in</p>${SKEL(100)}${SKEL(92)}${SKEL(70)}</article>`;
+}
+function opNote(kind, text, busy) {
+  const el = $("op-" + kind); if (!el) return;
+  el.querySelector(".pending").outerHTML = `<p class="pending${busy ? " thinking" : ""}">${esc(text)}</p>`;
+  if (!busy) el.querySelectorAll(".skel").forEach(x => x.remove());
+}
+function liveHeads(people) {
+  return `<div class="hrow" id="live-heads" style="margin-top:14px">${people.map(x =>
+    `<div class="head wait" ${x.id ? `id="lh-${x.id}"` : ""} title="${esc(x.last)}">${HEAD}<span>${esc(x.last)}</span></div>`).join("")}</div>`;
+}
 function reset() {
-  for (const id of ["framed-panel", "bench-panel", "tally-panel", "actual-panel", "opinions", "log-panel"]) $(id).classList.add("hidden");
-  $("seats").innerHTML = ""; $("opinions").innerHTML = ""; $("log").innerHTML = ""; court = {};
+  $("log").innerHTML = ""; $("log-panel").classList.add("hidden"); court = {};
+  $("tally-panel").innerHTML = `<div class="kicker">Judgment</div><p class="pending">Waiting for the justices' votes</p>
+    ${liveHeads(Array.from({ length: 9 }, () => ({ last: "" })))}`;
+  $("actual-panel").innerHTML = `<div class="kicker">What really happened</div><p class="pending">Revealed once the Court rules</p>`;
+  $("framed-panel").innerHTML = `<div class="kicker">Bench memo</div><p class="pending thinking">A staff attorney is framing the case</p>${SKEL(55)}${SKEL(100)}${SKEL(88)}${SKEL(94)}`;
+  $("bench-title").textContent = "The bench"; $("legend").innerHTML = "";
+  $("seats").innerHTML = `<p class="pending thinking">Seating the justices</p>`;
+  $("opinions").innerHTML = opPlaceholder("majority") + opPlaceholder("dissent");
+  for (const id of ["tally-panel", "framed-panel", "bench-panel", "opinions"]) $(id).classList.remove("hidden");
+  $("actual-panel").classList.toggle("hidden", mode !== "case");
+  clearInterval(P.timer);
+  P = { cur: 0, floor: 0, ceil: 0, n: 9, voted: 0, ops: 0, opsTotal: 0, timer: setInterval(tick, 200) };
+  $("progress").className = "progress";
+  prog(2, 8, "Convening the Court"); tick();
+  $("progress").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function stopped(label) {
+  finish(false, label);
+  for (const id of ["tally-panel", "actual-panel", "bench-panel", "opinions"]) $(id).classList.add("hidden");
 }
 
 async function run() {
@@ -287,7 +351,7 @@ async function run() {
   else { if (!pickedCase) return status("Pick a case first."); body.case_id = pickedCase.case_id; body.disguise = $("disguise").checked; }
   disguised = !!body.disguise;
   if (body.bench && body.bench.justices && !body.bench.justices.length) return status("Pick at least one justice.");
-  reset(); $("go").disabled = true; status("Convening the Court");
+  status(""); reset(); $("go").disabled = true;
   try {
     const resp = await fetch("/api/deliberate", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body) });
     if (!resp.ok) { const e = await resp.json().catch(() => ({})); throw new Error(e.detail ? JSON.stringify(e.detail) : resp.statusText); }
@@ -300,7 +364,7 @@ async function run() {
         if (line.startsWith("data: ")) handle(JSON.parse(line.slice(6)));
       }
     }
-  } catch (e) { status(""); showError(e.message); }
+  } catch (e) { showError(e.message); stopped("Stopped: something went wrong"); }
   $("go").disabled = false;
 }
 function status(t) { $("status").textContent = t; }
@@ -314,12 +378,14 @@ function handle(ev) {
       $("bench-title").textContent = `${ev.label}, as of ${new Date(ev.as_of + "T12:00").toLocaleDateString(undefined, {year: "numeric", month: "long", day: "numeric"})}`;
       const seats = ev.justices.slice().sort((a, b) => b.pct_liberal - a.pct_liberal);
       court = Object.fromEntries(seats.map(j => [j.justice_id, { last: j.last_name, side: null }]));
+      P.n = seats.length;
+      $("live-heads").outerHTML = liveHeads(seats.map(j => ({ id: j.justice_id, last: j.last_name })));
       $("seats").innerHTML = seats.map(j => `<div class="seat" id="seat-${j.justice_id}"><div class="nm">${esc(j.name)}</div>
         <div class="meta">${pct(j.pct_liberal)} of votes coded liberal around this term</div><div class="thinking">Waiting for the case</div></div>`).join("");
       break;
     }
-    case "framing": status("A staff attorney is framing the case"); break;
-    case "rejected": status(""); showError("Not a legal question: " + ev.reason); break;
+    case "framing": prog(5, 14, "A staff attorney is framing the case"); break;
+    case "rejected": showError("Not a legal question: " + ev.reason); stopped("Stopped: not a legal question"); break;
     case "framed": {
       labels = mode === "legislation"
         ? { petitioner: `Strike down (${ev.petitioner})`, respondent: `Uphold (${ev.respondent})` }
@@ -334,7 +400,7 @@ function handle(ev) {
         <ol class="qp">${ev.questions.map(q => `<li>${esc(q.question)} <small>(${esc(q.provision)})</small></li>`).join("")}</ol>
         <div class="args"><div class="side-pet"><div class="kicker">Petitioner · ${esc(ev.petitioner)}</div>${esc(ev.petitioner_argument)}</div>
         <div class="side-res"><div class="kicker">Respondent · ${esc(ev.respondent)}</div>${esc(ev.respondent_argument)}</div></div>`;
-      status("The justices are reading their own opinions and deliberating");
+      prog(15, 15 + 50 / P.n, `The justices are deliberating · 0 of ${P.n} have voted`);
       document.querySelectorAll(".seat .thinking").forEach(el => el.textContent = "Deliberating");
       break;
     }
@@ -342,6 +408,10 @@ function handle(ev) {
       const el = $("seat-" + ev.justice_id); if (!el) break;
       const side = ev.side === "petitioner" ? "pet" : "res";
       if (court[ev.justice_id]) court[ev.justice_id].side = ev.side;
+      const lh = $("lh-" + ev.justice_id); if (lh) lh.className = "head " + (ev.side === "petitioner" ? "p" : "r");
+      P.voted++;
+      prog(15 + 55 * P.voted / P.n, P.voted < P.n ? 15 + 55 * (P.voted + 1) / P.n - 1 : 71,
+           P.voted < P.n ? `The justices are deliberating · ${P.voted} of ${P.n} have voted` : "Tallying the votes");
       el.className = "seat " + side;
       const passages = ev.passages.map(p => `<li class="${p.used ? "used" : ""}">${p.id}: ${esc(p.case_name)} (${p.year}, ${esc(p.opinion_type)})${p.used ? " ✓" : ""}</li>`).join("");
       el.innerHTML = `<div class="nm">${esc(ev.name)}</div><div class="meta">${pct(ev.pct_liberal)} liberal, terms ${ev.terms[0]}-${ev.terms[1]}</div>
@@ -362,28 +432,34 @@ function handle(ev) {
       break;
     }
     case "tally": {
-      $("tally-panel").classList.remove("hidden");
       const win = ev.winner ? short[ev.winner] : "No majority";
       const full = ev.winner && short[ev.winner] !== labels[ev.winner] ? `${esc(labels[ev.winner])}<br>` : "";
       $("tally-panel").innerHTML = `<div class="kicker">Judgment</div><div class="tally">
         <div class="split">${Math.max(ev.petitioner, ev.respondent)}–${Math.min(ev.petitioner, ev.respondent)}</div>
         <div><h2 style="margin:0">${esc(win)}</h2><div class="meta">${full}${ev.majority_author ? `Opinion of the Court: ${esc(ev.majority_author)}` : esc(ev.note || "")}${ev.dissent_author ? ` · Dissent: ${esc(ev.dissent_author)}` : ""}</div></div>
         </div>${heads(Object.values(court).filter(x => x.side), ev.winner)}`;
-      $("tally-panel").scrollIntoView({ behavior: "smooth", block: "start" });
-      status(ev.winner ? "Writing the opinions" : "");
+      if (!ev.winner) {
+        opNote("majority", "No opinion of the Court: the justices split evenly."); opNote("dissent", "No dissent either.");
+        prog(97, 99, "Finishing up");
+      } else if (ev.majority_author) {
+        P.opsTotal = ev.dissent_author ? 2 : 1;
+        if (!ev.dissent_author) opNote("dissent", "No dissent: the decision was unanimous.");
+        prog(72, 72 + 28 / P.opsTotal - 2, `Writing the ${P.opsTotal === 2 ? "opinions · 0 of 2 done" : "opinion of the Court"}`);
+      } else prog(97, 99, "Finishing up");
       break;
     }
-    case "opinion_writing": break;
+    case "opinion_writing": opNote(ev.kind, `${ev.author} is writing`, true); break;
     case "opinion": {
-      $("opinions").classList.remove("hidden");
-      const card = `<article class="panel"><details class="fold" open><summary><div class="kicker">${ev.kind === "majority" ? "Opinion of the Court" : "Dissent"}</div>
+      const card = `<details class="fold" open><summary><div class="kicker">${ev.kind === "majority" ? "Opinion of the Court" : "Dissent"}</div>
         <h2>${esc(ev.author)}${ev.joined_by.length ? ` <small style="font-weight:400;color:var(--muted)">joined by ${esc(ev.joined_by.join(", "))}</small>` : ""}</h2></summary>
-        <div class="opinion">${md(ev.text)}</div>${ev.cited_cases.length ? `<div class="cites">Cites: ${ev.cited_cases.map(esc).join("; ")}</div>` : ""}</details></article>`;
-      $("opinions").insertAdjacentHTML(ev.kind === "majority" ? "afterbegin" : "beforeend", card);
+        <div class="opinion">${md(ev.text)}</div>${ev.cited_cases.length ? `<div class="cites">Cites: ${ev.cited_cases.map(esc).join("; ")}</div>` : ""}</details>`;
+      $("op-" + ev.kind).innerHTML = card;
+      P.ops++;
+      prog(72 + 28 * P.ops / P.opsTotal - (P.ops === P.opsTotal ? 2 : 0), P.ops < P.opsTotal ? 97 : 99,
+           P.ops < P.opsTotal ? `Writing the opinions · ${P.ops} of ${P.opsTotal} done` : (mode === "case" ? "Checking what really happened" : "Finishing up"));
       break;
     }
     case "actual": {
-      $("actual-panel").classList.remove("hidden");
       let right = 0, n = 0;
       for (const s of document.querySelectorAll(".seat")) {
         const name = s.querySelector(".nm")?.textContent || "";
@@ -406,8 +482,11 @@ function handle(ev) {
       break;
     }
     case "notice": logLine(esc(ev.text)); break;
-    case "error": status(""); showError(ev.text); break;
-    case "done": status(""); break;
+    case "error": showError(ev.text); stopped("Stopped: " + ev.text.slice(0, 80)); break;
+    case "done":
+      for (const k of ["majority", "dissent"]) if ($("op-" + k)?.querySelector(".skel")) opNote(k, "This opinion couldn't be written (model error). Try again.");
+      finish(true, "Done");
+      break;
   }
 }
 init();
