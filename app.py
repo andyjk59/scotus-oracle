@@ -38,7 +38,8 @@ class DeliberateRequest(BaseModel):
 
 @app.get("/")
 def index():
-    return FileResponse(HERE / "static" / "index.html")
+    # no-cache: browsers revalidate, so a redeploy shows up on the next load
+    return FileResponse(HERE / "static" / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/healthz")

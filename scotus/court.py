@@ -96,7 +96,8 @@ class JusticeVote(BaseModel):
     # justices committed before thinking and echoed whichever argument read best (usually the petitioner's).
     strongest_for_petitioner: str = Field(description="The best point for the petitioner, 1-2 sentences, in your own terms")
     strongest_for_respondent: str = Field(description="The best point for the respondent, 1-2 sentences, in your own terms")
-    reasoning: str = Field(description="3-5 sentences, first person, as you'd explain your vote at conference")
+    reasoning: str = Field(description="3-5 sentences in the third person, from the outside: how this justice "
+                                       "likely thinks about the case and why they vote this way")
     side: Literal["petitioner", "respondent"]
     confidence: float = Field(ge=0, le=1, description="How sure you are of your vote")
     cited_cases: list[str] = Field(description='Supreme Court cases you rely on, as "Name, Vol U.S. Page (Year)"')
@@ -419,7 +420,10 @@ Rules:
   own interpretive method to the text and precedent yourself: don't adopt either party's framing or
   vocabulary because it was put to you. Ruling for the respondent is as open to you as ruling for
   the petitioner.
-- reasoning: 3-5 sentences in your own voice, first person, as you would explain your vote at conference.
+- reasoning: 3-5 sentences explaining your vote to a reader from the outside, in the third person, as a
+  Court-watcher would ("{p['last_name']} likely reads the statute...", "Given {p['last_name']}'s view of..."):
+  the interpretive method, beliefs and past decisions of yours that drive this vote. Name your own
+  earlier decisions or writings where they explain it. Not first person.
 - side: vote for the petitioner or the respondent.
 - cited_cases: only Supreme Court cases decided before {as_of(d)}, as "Name, Vol U.S. Page (Year)".
   Anything decided later does not exist yet. Never cite the case you are deciding.

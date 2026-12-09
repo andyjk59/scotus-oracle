@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCOTUS Oracle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f6f3ee; --panel: #ffffff; --ink: #1d1b18; --muted: #6b655c; --line: #e2dcd2;
   --accent: #23395b; --accent-ink: #ffffff; --gold: #a07a2c;
-  --pet: #1f7a6d; --pet-bg: #e3f2ef; --res: #a85d1c; --res-bg: #f8ebdf;
+  --pet: #2c4a7c; --pet-bg: #e7edf6; --res: #a07a2c; --res-bg: #f6efdf;
   --warn: #9b2c2c; --warn-bg: #fbeaea; --ok: #2f6b2f;
-  --serif: "Source Serif 4", Georgia, serif; --sans: Inter, system-ui, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #15171b; --panel: #1e2126; --ink: #ece8e1; --muted: #a39d93; --line: #33373e;
     --accent: #8fb0e0; --accent-ink: #10141a; --gold: #d4ad5f;
-    --pet: #5cc2b1; --pet-bg: #183330; --res: #e3a063; --res-bg: #382717;
+    --pet: #8fb0e0; --pet-bg: #1c283a; --res: #d4ad5f; --res-bg: #342b19;
     --warn: #f08a8a; --warn-bg: #3a1e1e; --ok: #8fd18f;
   }
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--serif); }
 header { padding: 28px 16px 8px; max-width: 1180px; margin: 0 auto; }
 h1 { font: 700 34px/1.1 var(--serif); margin: 0; letter-spacing: -0.01em; }
 h1 span { color: var(--gold); }
@@ -34,20 +34,20 @@ h2 { font: 600 19px/1.3 var(--serif); margin: 0 0 10px; }
 h3 { font: 600 16px/1.3 var(--serif); margin: 0 0 6px; }
 .tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
 .tabs button { border: 1px solid var(--line); background: transparent; color: var(--ink); padding: 8px 14px;
-  border-radius: 999px; font: 500 14px var(--sans); cursor: pointer; }
+  border-radius: 999px; font: 500 14px var(--serif); cursor: pointer; }
 .tabs button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-textarea, input[type=text], input[type=number], select { width: 100%; font: 15px var(--sans); color: var(--ink);
+textarea, input[type=text], input[type=number], select { width: 100%; font: 15px var(--serif); color: var(--ink);
   background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
 textarea { min-height: 96px; resize: vertical; }
 label.field { display: block; font-weight: 600; font-size: 13px; color: var(--muted); margin: 14px 0 6px;
   text-transform: uppercase; letter-spacing: 0.04em; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .chip { border: 1px dashed var(--line); background: transparent; color: var(--muted); border-radius: 999px;
-  padding: 4px 10px; font: 13px var(--sans); cursor: pointer; }
+  padding: 4px 10px; font: 13px var(--serif); cursor: pointer; }
 .chip:hover { color: var(--ink); border-color: var(--muted); }
 .row { display: grid; grid-template-columns: 1fr 140px; gap: 10px; }
 .go { margin-top: 16px; background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px;
-  padding: 12px 22px; font: 600 15px var(--sans); cursor: pointer; }
+  padding: 12px 22px; font: 600 15px var(--serif); cursor: pointer; }
 .go:disabled { opacity: .5; cursor: wait; }
 .results-list { max-height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; margin-top: 6px; }
 .results-list div { padding: 8px 12px; cursor: pointer; border-bottom: 1px solid var(--line); }
@@ -91,14 +91,30 @@ label.field { display: block; font-weight: 600; font-size: 13px; color: var(--mu
 .used { font-weight: 600; }
 .tally { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .split { font: 700 44px/1 var(--serif); }
-.bar { flex: 1; min-width: 200px; height: 14px; display: flex; border-radius: 7px; overflow: hidden; background: var(--line); }
-.bar .p { background: var(--pet); } .bar .r { background: var(--res); }
 .legend { display: flex; gap: 16px; font-size: 13px; color: var(--muted); }
 .legend b.p { color: var(--pet); } .legend b.r { color: var(--res); }
-.opinions { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.heads { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px; margin-top: 16px; }
+.hgroup .kicker { margin-bottom: 6px; }
+.hgroup .kicker b { font-size: 13px; }
+.hgroup.p .kicker b { color: var(--pet); } .hgroup.r .kicker b { color: var(--res); }
+.hrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.head { width: 58px; text-align: center; font-size: 11px; color: var(--muted); line-height: 1.2; }
+.head svg { width: 40px; height: 40px; display: block; margin: 0 auto 3px; fill: currentColor; }
+.hgroup.p .head svg { color: var(--pet); } .hgroup.r .head svg { color: var(--res); }
+.head.off svg { opacity: .35; }
+.head.off span { color: var(--warn); text-decoration: line-through; }
+.hdiv { width: 1px; align-self: stretch; background: var(--line); }
+.fold > summary { cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary h2::after { content: "▾ Hide"; display: inline-block; margin-left: 10px; padding: 1px 9px;
+  border: 1px solid var(--line); border-radius: 999px; font: 500 12px/1.6 var(--serif); color: var(--muted); vertical-align: 3px; }
+.fold > summary:hover h2::after { color: var(--ink); border-color: var(--muted); }
+.fold:not([open]) > summary h2::after { content: "▸ Show"; }
+.fold:not([open]) > summary h2 { margin-bottom: 0; }
+.opinions { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
 .opinion { font: 16px/1.65 var(--serif); }
 .opinion p { margin: 0 0 .8em; }
-.cites { font: 12.5px var(--sans); color: var(--muted); margin-top: 8px; }
+.cites { font: 12.5px var(--serif); color: var(--muted); margin-top: 8px; }
 .log { font-size: 13px; color: var(--muted); }
 .log div { padding: 2px 0; }
 .err { color: var(--warn); background: var(--warn-bg); padding: 10px 12px; border-radius: 8px; }
@@ -155,14 +171,16 @@ label.field { display: block; font-weight: 600; font-size: 13px; color: var(--mu
     <p class="status" id="status"></p>
   </section>
 
+  <!-- The verdict and what really happened sit first; they stay hidden until the votes are in, so while
+       the Court deliberates the memo and the bench lead. -->
+  <section class="panel hidden" id="tally-panel"></section>
+  <section class="panel hidden" id="actual-panel"></section>
   <section class="panel hidden" id="framed-panel"></section>
   <section class="panel hidden" id="bench-panel">
     <h2 id="bench-title">The bench</h2>
     <div class="legend" id="legend"></div>
     <div class="bench" id="seats" style="margin-top:10px"></div>
   </section>
-  <section class="panel hidden" id="tally-panel"></section>
-  <section class="panel hidden" id="actual-panel"></section>
   <section class="opinions hidden" id="opinions"></section>
   <section class="panel hidden" id="log-panel"><h3>Guardrail log</h3><div class="log" id="log"></div></section>
 </main>
@@ -177,7 +195,8 @@ const SAMPLES = {
   "Corporate election ads": "A federal law bars corporations and unions from paying for ads, out of their general funds, that call for the election or defeat of a federal candidate within 60 days of an election.",
   "Teen social media": "A state law requires social media platforms to verify users' ages and bars anyone under 16 from opening an account without a parent's consent."
 };
-let mode = "legislation", disguised = false, pickedCase = null, benches = [], justices = [], labels = {};
+let mode = "legislation", disguised = false, pickedCase = null, benches = [], justices = [], labels = {}, short = {};
+let court = {};  // justice_id -> {last, side}: the bench as votes come in, for the head icons
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -188,6 +207,18 @@ function md(s) {
   }).join("");
 }
 const pct = x => Math.round(x * 100) + "%";
+const HEAD = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 22c0-5 4-9 9-9s9 4 9 9z"/></svg>`;
+// One head per justice, grouped by side, the winning side first. people: [{last, side, off}]
+function heads(people, winner) {
+  const order = winner === "respondent" ? ["respondent", "petitioner"] : ["petitioner", "respondent"];
+  const groups = order.map(side => {
+    const who = people.filter(x => x.side === side);
+    if (!who.length) return "";
+    return `<div class="hgroup ${side === "petitioner" ? "p" : "r"}"><div class="kicker" title="${esc(labels[side])}"><b>${who.length}</b> · ${esc(short[side] || labels[side])}</div>
+      <div class="hrow">${who.map(x => `<div class="head${x.off ? " off" : ""}" title="${esc(x.title || x.last)}">${HEAD}<span>${esc(x.last)}</span></div>`).join("")}</div></div>`;
+  }).filter(Boolean);
+  return `<div class="heads">${groups.join('<div class="hdiv"></div>')}</div>`;
+}
 
 for (const [name, text] of Object.entries(SAMPLES)) {
   const b = document.createElement("button"); b.className = "chip"; b.textContent = name;
@@ -247,7 +278,7 @@ function benchSpec() {
 
 function reset() {
   for (const id of ["framed-panel", "bench-panel", "tally-panel", "actual-panel", "opinions", "log-panel"]) $(id).classList.add("hidden");
-  $("seats").innerHTML = ""; $("opinions").innerHTML = ""; $("log").innerHTML = "";
+  $("seats").innerHTML = ""; $("opinions").innerHTML = ""; $("log").innerHTML = ""; court = {};
 }
 
 async function run() {
@@ -282,6 +313,7 @@ function handle(ev) {
       $("bench-panel").classList.remove("hidden");
       $("bench-title").textContent = `${ev.label}, as of ${new Date(ev.as_of + "T12:00").toLocaleDateString(undefined, {year: "numeric", month: "long", day: "numeric"})}`;
       const seats = ev.justices.slice().sort((a, b) => b.pct_liberal - a.pct_liberal);
+      court = Object.fromEntries(seats.map(j => [j.justice_id, { last: j.last_name, side: null }]));
       $("seats").innerHTML = seats.map(j => `<div class="seat" id="seat-${j.justice_id}"><div class="nm">${esc(j.name)}</div>
         <div class="meta">${pct(j.pct_liberal)} of votes coded liberal around this term</div><div class="thinking">Waiting for the case</div></div>`).join("");
       break;
@@ -292,6 +324,9 @@ function handle(ev) {
       labels = mode === "legislation"
         ? { petitioner: `Strike down (${ev.petitioner})`, respondent: `Uphold (${ev.respondent})` }
         : { petitioner: `For ${ev.petitioner}`, respondent: `For ${ev.respondent}` };
+      const clip = t => t.length > 34 ? t.slice(0, 32).replace(/[\s,]+\S*$/, "") + "…" : t;
+      short = mode === "legislation" ? { petitioner: "Strike down", respondent: "Uphold" }
+        : { petitioner: clip(labels.petitioner), respondent: clip(labels.respondent) };
       $("legend").innerHTML = `<span><b class="p">■</b> ${esc(labels.petitioner)}</span><span><b class="r">■</b> ${esc(labels.respondent)}</span>`;
       $("framed-panel").classList.remove("hidden");
       $("framed-panel").innerHTML = `<div class="kicker">Bench memo${disguised ? " · disguised: the justices see only this" : ""} · ${esc(ev.issue_area)}</div><h2>${esc(ev.case_name)}</h2>
@@ -306,6 +341,7 @@ function handle(ev) {
     case "vote": {
       const el = $("seat-" + ev.justice_id); if (!el) break;
       const side = ev.side === "petitioner" ? "pet" : "res";
+      if (court[ev.justice_id]) court[ev.justice_id].side = ev.side;
       el.className = "seat " + side;
       const passages = ev.passages.map(p => `<li class="${p.used ? "used" : ""}">${p.id}: ${esc(p.case_name)} (${p.year}, ${esc(p.opinion_type)})${p.used ? " ✓" : ""}</li>`).join("");
       el.innerHTML = `<div class="nm">${esc(ev.name)}</div><div class="meta">${pct(ev.pct_liberal)} liberal, terms ${ev.terms[0]}-${ev.terms[1]}</div>
@@ -313,7 +349,7 @@ function handle(ev) {
         <div class="conf" style="color:var(--${side === "pet" ? "pet" : "res"})"><i style="width:${pct(ev.confidence)}"></i></div>
         <div class="meta">Confidence ${pct(ev.confidence)}</div>
         <span class="slot-badge"></span>
-        <details open><summary>Reasoning</summary>${esc(ev.reasoning)}</details>
+        <details><summary>Reasoning</summary>${esc(ev.reasoning)}</details>
         ${ev.cited_cases.length ? `<details><summary>Cites (${ev.cited_cases.length})</summary><ul>${ev.cited_cases.map(c => `<li>${esc(c)}</li>`).join("")}</ul></details>` : ""}
         <details><summary>Own opinions retrieved (${ev.passages.length})</summary>${passages ? `<ul>${passages}</ul>` : "<p>None on file before this date.</p>"}</details>`;
       if (el.dataset.guard) el.querySelector(".slot-badge").innerHTML = `<span class="badge">Guardrail: re-voted</span>`;
@@ -327,21 +363,22 @@ function handle(ev) {
     }
     case "tally": {
       $("tally-panel").classList.remove("hidden");
-      const total = ev.petitioner + ev.respondent;
-      const win = ev.winner ? labels[ev.winner] : "No majority";
+      const win = ev.winner ? short[ev.winner] : "No majority";
+      const full = ev.winner && short[ev.winner] !== labels[ev.winner] ? `${esc(labels[ev.winner])}<br>` : "";
       $("tally-panel").innerHTML = `<div class="kicker">Judgment</div><div class="tally">
         <div class="split">${Math.max(ev.petitioner, ev.respondent)}–${Math.min(ev.petitioner, ev.respondent)}</div>
-        <div><h2 style="margin:0">${esc(win)}</h2><div class="meta">${ev.majority_author ? `Opinion of the Court: ${esc(ev.majority_author)}` : esc(ev.note || "")}${ev.dissent_author ? ` · Dissent: ${esc(ev.dissent_author)}` : ""}</div></div>
-        <div class="bar"><div class="p" style="width:${100 * ev.petitioner / total}%"></div><div class="r" style="width:${100 * ev.respondent / total}%"></div></div></div>`;
+        <div><h2 style="margin:0">${esc(win)}</h2><div class="meta">${full}${ev.majority_author ? `Opinion of the Court: ${esc(ev.majority_author)}` : esc(ev.note || "")}${ev.dissent_author ? ` · Dissent: ${esc(ev.dissent_author)}` : ""}</div></div>
+        </div>${heads(Object.values(court).filter(x => x.side), ev.winner)}`;
+      $("tally-panel").scrollIntoView({ behavior: "smooth", block: "start" });
       status(ev.winner ? "Writing the opinions" : "");
       break;
     }
     case "opinion_writing": break;
     case "opinion": {
       $("opinions").classList.remove("hidden");
-      const card = `<article class="panel"><div class="kicker">${ev.kind === "majority" ? "Opinion of the Court" : "Dissent"}</div>
-        <h2>${esc(ev.author)}${ev.joined_by.length ? ` <small style="font-weight:400;color:var(--muted)">joined by ${esc(ev.joined_by.join(", "))}</small>` : ""}</h2>
-        <div class="opinion">${md(ev.text)}</div>${ev.cited_cases.length ? `<div class="cites">Cites: ${ev.cited_cases.map(esc).join("; ")}</div>` : ""}</article>`;
+      const card = `<article class="panel"><details class="fold" open><summary><div class="kicker">${ev.kind === "majority" ? "Opinion of the Court" : "Dissent"}</div>
+        <h2>${esc(ev.author)}${ev.joined_by.length ? ` <small style="font-weight:400;color:var(--muted)">joined by ${esc(ev.joined_by.join(", "))}</small>` : ""}</h2></summary>
+        <div class="opinion">${md(ev.text)}</div>${ev.cited_cases.length ? `<div class="cites">Cites: ${ev.cited_cases.map(esc).join("; ")}</div>` : ""}</details></article>`;
       $("opinions").insertAdjacentHTML(ev.kind === "majority" ? "afterbegin" : "beforeend", card);
       break;
     }
@@ -357,8 +394,15 @@ function handle(ev) {
         n++; const ok = predicted === ev.votes[last]; right += ok;
         s.querySelector(".slot-badge").insertAdjacentHTML("beforeend", ok ? ` <span class="badge ok">Matches real vote</span>` : ` <span class="badge miss">Really voted ${esc(labels[ev.votes[last]])}</span>`);
       }
+      const real = Object.entries(ev.votes).map(([last, side]) => {
+        const agent = Object.values(court).find(x => x.last === last);
+        const off = !!(agent?.side && agent.side !== side);
+        return { last, side, off, title: off ? `${last}: the agent voted the other way` : last };
+      });
       $("actual-panel").innerHTML = `<div class="kicker">What really happened</div><h2>${esc(ev.case_name)}${ev.us_cite ? ", " + esc(ev.us_cite) : ""}</h2>
-        <p>The Court ruled <b>${disguised && ev.winner ? "for the " + esc(ev.winner) : esc(labels[ev.winner] || "unclear")}</b>${disguised && ev.winner ? ` (${esc(labels[ev.winner].replace(/^For /, ""))} in the disguised memo)` : ""}, ${esc(ev.split)}. The agents matched <b>${right} of ${n}</b> justices' real votes.</p>`;
+        <p>The Court ruled <b>${disguised && ev.winner ? "for the " + esc(ev.winner) : esc(labels[ev.winner] || "unclear")}</b>${disguised && ev.winner ? ` (${esc(labels[ev.winner].replace(/^For /, ""))} in the disguised memo)` : ""}, ${esc(ev.split)}. The agents matched <b>${right} of ${n}</b> justices' real votes.</p>
+        ${heads(real, ev.winner)}
+        ${real.some(x => x.off) ? `<p class="meta" style="margin-top:8px">Struck through in red: justices whose agent voted the other way.</p>` : ""}`;
       break;
     }
     case "notice": logLine(esc(ev.text)); break;
