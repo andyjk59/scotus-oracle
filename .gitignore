@@ -1,5 +1,5 @@
 # Virtual environment. uv recreates it from pyproject.toml + uv.lock.
-.venv/
+.venv
 
 # Python bytecode
 __pycache__/
@@ -20,3 +20,4 @@ data/raw/
 
 # Course handout
 Final Project_ Capstone Agent.pdf
+.claude/
